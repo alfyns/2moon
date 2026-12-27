@@ -214,7 +214,6 @@
             color: #fff; margin: 0;
         }
         .msg img.wa-emoji { width: 20px; height: 20px; vertical-align: -4px; display: inline; margin: 0 1px; }
-        .msg audio { width: 210px; max-width: 100%; height: 34px; display: block; }
         .reply-preview {
             background: rgba(0,0,0,0.28); border-left: 3px solid var(--accent);
             padding: 4px 8px; border-radius: 6px; margin-bottom: 4px; font-size: 12px;
@@ -235,6 +234,31 @@
             border-radius: 12px; padding: 1px 6px; font-size: 12px;
         }
         .msg-row.other .msg-reactions { right: auto; left: 8px; }
+
+        /* Theme-Synced Waveform Voice Message Player */
+        .voice-msg {
+            display: flex; align-items: center; gap: 10px;
+            min-width: 215px; max-width: 255px; padding: 3px 2px 1px 2px;
+        }
+        .msg.me .voice-msg { flex-direction: row-reverse; }
+        .voice-play-btn {
+            width: 38px; height: 38px; border-radius: 50%; border: none; flex-shrink: 0;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: transform 0.12s;
+        }
+        .voice-play-btn:active { transform: scale(0.92); }
+        .msg.me .voice-play-btn { background: #ffffff; color: var(--my-bubble); }
+        .msg.other .voice-play-btn { background: var(--accent); color: #ffffff; }
+        .voice-bars {
+            flex: 1; display: flex; align-items: center; justify-content: space-between;
+            gap: 2.5px; height: 32px; cursor: pointer;
+        }
+        .voice-bar { width: 3px; border-radius: 99px; transition: background 0.12s; }
+        .msg.me .voice-bar { background: rgba(255, 255, 255, 0.35); }
+        .msg.me .voice-bar.active { background: #ffffff; }
+        .msg.other .voice-bar { background: rgba(255, 255, 255, 0.25); }
+        .msg.other .voice-bar.active { background: var(--accent); }
+        .voice-dur { font-size: 11px; opacity: 0.78; margin-top: 2px; }
 
         /* Scroll-to-Bottom Button */
         #scrollDownBtn {
@@ -385,13 +409,27 @@
         .profile-dp-wrap { display: flex; justify-content: center; padding: 28px 0 20px 0; }
         .profile-dp-box { position: relative; width: 156px; height: 156px; border-radius: 50%; background: linear-gradient(135deg,#be123c,#4c0519); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 700; cursor: pointer; }
         .profile-dp-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-        .profile-cam-btn { position: absolute; right: 2px; bottom: 2px; width: 44px; height: 44px; border-radius: 50%; background: #22c55e; color: #052e16; border: 3px solid #0e1014; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .profile-cam-btn { position: absolute; right: 2px; bottom: 2px; width: 44px; height: 44px; border-radius: 50%; background: #22c55e; color: #052e16; border: 3px solid #0e1014; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
         .profile-row { display: flex; gap: 18px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); cursor: pointer; }
         .profile-row-label { font-size: 12.5px; color: #9ca3af; }
         .profile-row-val { font-size: 15px; color: #f4f4f5; margin-top: 2px; }
         #dpViewerImg { max-width: 100%; max-height: 80dvh; object-fit: contain; transition: transform 0.2s ease; cursor: zoom-in; }
         #dpViewerImg.zoomed { transform: scale(2.1); cursor: zoom-out; }
         #uploadStatus { position: relative; z-index: 16; text-align: center; font-size: 12px; color: #fda4af; background: rgba(18,20,24,0.92); padding: 4px; }
+
+        /* WhatsApp-style Crop Modal */
+        #cropModal { position: fixed; inset: 0; z-index: 95; background: #050608; display: flex; flex-direction: column; }
+        .crop-header { height: 56px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); color: #fff; font-size: 16px; font-weight: 600; }
+        .crop-stage { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; touch-action: none; }
+        #cropImg { position: absolute; max-width: none; max-height: none; user-select: none; -webkit-user-drag: none; transform-origin: center center; }
+        .crop-frame { position: relative; pointer-events: none; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.68); border: 2px solid rgba(255, 255, 255, 0.85); }
+        .crop-frame.circle { width: 260px; height: 260px; border-radius: 50%; }
+        .crop-frame.portrait { width: 225px; height: 400px; border-radius: 12px; }
+        .crop-controls { padding: 14px 18px calc(16px + env(safe-area-inset-bottom)) 18px; background: #111317; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 12px; }
+        .crop-zoom-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #a1a1aa; }
+        .crop-zoom-row input { flex: 1; accent-color: #22c55e; }
+        .crop-actions { display: flex; gap: 10px; }
+        .crop-actions button { flex: 1; padding: 11px; border-radius: 12px; border: none; font-size: 14.5px; font-weight: 600; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -527,18 +565,22 @@
 
         <!-- Attachment Popup -->
         <div id="attachMenu" class="hidden">
-            <button type="button" class="attach-item" style="background:none;border:none;" onclick="closePanels(); document.getElementById('galleryInput').click();"><div class="attach-icon">🖼️</div><span>Gallery</span></button>
-            <button type="button" class="attach-item" style="background:none;border:none;" onclick="closePanels(); document.getElementById('cameraInput').click();"><div class="attach-icon">📷</div><span>Camera</span></button>
+            <div class="attach-item" style="position:relative;overflow:hidden;">
+                <div class="attach-icon">🖼️</div><span>Gallery</span>
+                <input type="file" accept="image/*" onchange="handleChatImage(this); closePanels();" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+            </div>
+            <div class="attach-item" style="position:relative;overflow:hidden;">
+                <div class="attach-icon">📷</div><span>Camera</span>
+                <input type="file" accept="image/*" capture="environment" onchange="handleChatImage(this); closePanels();" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+            </div>
             <div class="attach-item" onclick="sendLocation()"><div class="attach-icon">📍</div><span>Location</span></div>
             <div class="attach-item" onclick="openOverlay('contactModal')"><div class="attach-icon">👤</div><span>Contact</span></div>
-            <button type="button" class="attach-item" style="background:none;border:none;" onclick="closePanels(); document.getElementById('docInput').click();"><div class="attach-icon">📄</div><span>Document</span></button>
+            <div class="attach-item" style="position:relative;overflow:hidden;">
+                <div class="attach-icon">📄</div><span>Document</span>
+                <input type="file" accept=".pdf,.doc,.docx,.txt,.zip,.csv,.png,.jpg,.jpeg" onchange="handleDocUpload(this); closePanels();" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+            </div>
             <div class="attach-item" onclick="openOverlay('pollModal')"><div class="attach-icon">📊</div><span>Poll</span></div>
         </div>
-
-        <!-- File Inputs (mobile-safe offscreen positioning) -->
-        <input type="file" id="galleryInput" accept="image/*" class="file-input-hidden">
-        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="file-input-hidden">
-        <input type="file" id="docInput" accept=".pdf,.doc,.docx,.txt,.zip,.csv,.png,.jpg,.jpeg" class="file-input-hidden">
 
         <!-- Composer -->
         <div class="input-wrapper">
@@ -551,9 +593,10 @@
                 <button class="icon-btn" onclick="toggleAttachMenu()" title="Attach">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                 </button>
-                <button type="button" class="icon-btn" onclick="document.getElementById('cameraInput').click()" title="Camera">
+                <div class="icon-btn" style="position:relative;overflow:hidden;" title="Camera">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                </button>
+                    <input type="file" accept="image/*" capture="environment" onchange="handleChatImage(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+                </div>
             </div>
             <button id="actionBtn" class="fab-btn" onclick="handleActionBtn()" title="Voice / Send"></button>
         </div>
@@ -592,7 +635,10 @@
                 <div class="theme-tile" style="background:linear-gradient(160deg,#3b0764,#020617)" onclick="setPresetWallpaper('night')">Midnight</div>
                 <div class="theme-tile" style="background:linear-gradient(160deg,#7c2d12,#0c0a09)" onclick="setPresetWallpaper('sunset')">Sunset</div>
                 <div class="theme-tile" style="background:linear-gradient(160deg,#064e3b,#09090b)" onclick="setPresetWallpaper('forest')">Forest</div>
-                <button type="button" class="theme-tile" style="background:#272b33;border:1px solid rgba(255,255,255,0.16);" onclick="uploadWallpaper()">＋ Photo</button>
+                <div class="theme-tile" style="background:#272b33;border:1px solid rgba(255,255,255,0.16);position:relative;overflow:hidden;">
+                    ＋ Photo
+                    <input type="file" accept="image/*" onchange="handleWallpaperUpload(this)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
+                </div>
             </div>
             <label style="display:flex;justify-content:space-between;font-size:13px;align-items:center;">
                 <span>Black &amp; White</span>
@@ -639,15 +685,38 @@
             <div class="profile-dp-box" onclick="openDpViewer()">
                 <span id="profDpLetter">A</span>
                 <img id="profDpImg" class="hidden" alt="DP">
-                <button type="button" id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation(); uploadProfileDP();" title="Change DP">
+                <div id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation();">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                </button>
+                    <input type="file" accept="image/*" onchange="handleDPUpload(this)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
+                </div>
             </div>
         </div>
         <div class="profile-row" onclick="editProfileField('name','Name')"><div><div class="profile-row-label">Name</div><div class="profile-row-val" id="profNameVal"></div></div></div>
         <div class="profile-row" onclick="editProfileField('about','About')"><div><div class="profile-row-label">About</div><div class="profile-row-val" id="profAboutVal"></div></div></div>
         <div class="profile-row" onclick="editProfileField('mood','Mood / Status Note')"><div><div class="profile-row-label">Mood / Status Note</div><div class="profile-row-val" id="profMoodVal"></div></div></div>
         <div class="profile-row" onclick="editProfileField('phone','Phone')"><div><div class="profile-row-label">Phone</div><div class="profile-row-val" id="profPhoneVal"></div></div></div>
+    </div>
+
+    <!-- WhatsApp-style Crop Modal -->
+    <div id="cropModal" class="hidden">
+        <div class="crop-header">
+            <span id="cropTitle">Crop Photo</span>
+            <button class="icon-btn" onclick="closeCropModal()">✕</button>
+        </div>
+        <div id="cropStage" class="crop-stage">
+            <img id="cropImg" alt="Crop Preview">
+            <div id="cropFrame" class="crop-frame circle"></div>
+        </div>
+        <div class="crop-controls">
+            <div class="crop-zoom-row">
+                <span>Zoom</span>
+                <input type="range" id="cropZoom" min="0.5" max="3.5" step="0.02" value="1">
+            </div>
+            <div class="crop-actions">
+                <button class="btn-sec" onclick="closeCropModal()">Cancel</button>
+                <button class="btn-pri" style="background:#22c55e;color:#052e16;" onclick="confirmCrop()">Done</button>
+            </div>
+        </div>
     </div>
 
     <!-- Zoomable Image / DP Viewer -->
@@ -756,6 +825,7 @@
             }
         }
         window.addEventListener("popstate", () => {
+            if (!document.getElementById("cropModal").classList.contains("hidden")) { closeCropModal(); return; }
             if (selectedMsg) { clearSelection(); return; }
             if (overlayStack.length) { closeTopOverlay(); return; }
             closePanels();
@@ -876,21 +946,94 @@
             r.readAsDataURL(file);
         }
 
-        // Dynamic File Picker (reliable on Android Chrome)
-        function pickImageAndUpload(maxDim, quality, onDone) {
-            const input = document.createElement("input");
-            input.type = "file";
-            input.accept = "image/*";
-            input.onchange = e => {
-                const file = e.target.files[0];
-                if (!file) return;
-                compressImage(file, maxDim, quality, url => onDone(url));
+        // WhatsApp-style Crop & Adjust (DP + Wallpaper)
+        let cropState = { mode: "dp", img: null, scale: 1, minScale: 1, x: 0, y: 0, frameW: 260, frameH: 260, outW: 400, outH: 400, onSave: null };
+        const cropImgEl = document.getElementById("cropImg");
+        const cropZoomEl = document.getElementById("cropZoom");
+        const cropStageEl = document.getElementById("cropStage");
+        const cropFrameEl = document.getElementById("cropFrame");
+
+        function openCropper(file, mode, onSave) {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    cropState.mode = mode; cropState.img = img; cropState.onSave = onSave;
+                    cropState.x = 0; cropState.y = 0;
+                    if (mode === "dp") {
+                        document.getElementById("cropTitle").textContent = "Crop Profile Photo";
+                        cropFrameEl.className = "crop-frame circle";
+                        cropState.frameW = 260; cropState.frameH = 260;
+                        cropState.outW = 400; cropState.outH = 400;
+                    } else {
+                        document.getElementById("cropTitle").textContent = "Adjust Wallpaper";
+                        cropFrameEl.className = "crop-frame portrait";
+                        cropState.frameW = 225; cropState.frameH = 400;
+                        cropState.outW = 720; cropState.outH = 1280;
+                    }
+                    const fitScale = Math.max(cropState.frameW / img.naturalWidth, cropState.frameH / img.naturalHeight);
+                    cropState.minScale = fitScale; cropState.scale = fitScale;
+                    cropZoomEl.min = (fitScale * 0.9).toFixed(3);
+                    cropZoomEl.max = (fitScale * 4).toFixed(3);
+                    cropZoomEl.step = (fitScale * 0.02).toFixed(4);
+                    cropZoomEl.value = fitScale;
+                    cropImgEl.src = ev.target.result;
+                    cropImgEl.style.width = img.naturalWidth + "px";
+                    cropImgEl.style.height = img.naturalHeight + "px";
+                    updateCropTransform();
+                    document.getElementById("cropModal").classList.remove("hidden");
+                };
+                img.src = ev.target.result;
             };
-            input.click();
+            reader.readAsDataURL(file);
+        }
+        function updateCropTransform() { cropImgEl.style.transform = `translate(${cropState.x}px, ${cropState.y}px) scale(${cropState.scale})`; }
+        cropZoomEl.addEventListener("input", e => { cropState.scale = parseFloat(e.target.value); updateCropTransform(); });
+
+        let dragStartX = 0, dragStartY = 0, origX = 0, origY = 0, isDragging = false;
+        cropStageEl.addEventListener("touchstart", e => {
+            if (e.touches.length !== 1) return;
+            isDragging = true; dragStartX = e.touches[0].clientX; dragStartY = e.touches[0].clientY;
+            origX = cropState.x; origY = cropState.y;
+        }, { passive: true });
+        cropStageEl.addEventListener("touchmove", e => {
+            if (!isDragging || e.touches.length !== 1) return;
+            cropState.x = origX + (e.touches[0].clientX - dragStartX);
+            cropState.y = origY + (e.touches[0].clientY - dragStartY);
+            updateCropTransform();
+        }, { passive: true });
+        cropStageEl.addEventListener("touchend", () => { isDragging = false; });
+        cropStageEl.addEventListener("mousedown", e => { isDragging = true; dragStartX = e.clientX; dragStartY = e.clientY; origX = cropState.x; origY = cropState.y; });
+        window.addEventListener("mousemove", e => {
+            if (!isDragging) return;
+            cropState.x = origX + (e.clientX - dragStartX);
+            cropState.y = origY + (e.clientY - dragStartY);
+            updateCropTransform();
+        });
+        window.addEventListener("mouseup", () => { isDragging = false; });
+        function closeCropModal() { document.getElementById("cropModal").classList.add("hidden"); cropState.img = null; }
+        function confirmCrop() {
+            if (!cropState.img) return;
+            const canvas = document.createElement("canvas");
+            canvas.width = cropState.outW; canvas.height = cropState.outH;
+            const ctx = canvas.getContext("2d");
+            const img = cropState.img;
+            const rx = cropState.outW / cropState.frameW, ry = cropState.outH / cropState.frameH;
+            const dw = img.naturalWidth * cropState.scale * rx;
+            const dh = img.naturalHeight * cropState.scale * ry;
+            const dx = (cropState.outW - dw) / 2 + cropState.x * rx;
+            const dy = (cropState.outH - dh) / 2 + cropState.y * ry;
+            ctx.fillStyle = "#000"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, dx, dy, dw, dh);
+            const url = canvas.toDataURL("image/jpeg", cropState.mode === "dp" ? 0.72 : 0.62);
+            const cb = cropState.onSave; closeCropModal();
+            if (cb) cb(url);
         }
 
-        function uploadWallpaper() {
-            pickImageAndUpload(800, 0.6, url => {
+        function handleWallpaperUpload(input) {
+            const file = input.files && input.files[0]; if (!file) return;
+            input.value = "";
+            openCropper(file, "wallpaper", url => {
                 document.getElementById("chatWallpaper").style.backgroundImage = `url(${url})`;
                 document.documentElement.style.setProperty("--wp-dim", "0.32");
                 if (themeScope === "both") {
@@ -903,22 +1046,17 @@
                         localStorage.setItem("moon_local_theme", JSON.stringify(u));
                         applyThemeData(u);
                         alert("Wallpaper updated!");
-                    } catch {
-                        alert("Photo too large for device storage.");
-                    }
+                    } catch { alert("Photo too large for device storage."); }
                 }
             });
         }
 
-        function uploadProfileDP() {
-            pickImageAndUpload(400, 0.68, url => {
-                const img = document.getElementById("profDpImg");
-                const lt = document.getElementById("profDpLetter");
-                if (img && lt) {
-                    img.src = url;
-                    img.classList.remove("hidden");
-                    lt.classList.add("hidden");
-                }
+        function handleDPUpload(input) {
+            const file = input.files && input.files[0]; if (!file) return;
+            input.value = "";
+            openCropper(file, "dp", url => {
+                const img = document.getElementById("profDpImg"), lt = document.getElementById("profDpLetter");
+                if (img && lt) { img.src = url; img.classList.remove("hidden"); lt.classList.add("hidden"); }
                 profilesRef.child(userRole).update({ dp: url })
                     .then(() => alert("Profile photo updated!"))
                     .catch(err => alert("DP error: " + err.message));
@@ -1004,9 +1142,60 @@
             document.getElementById("newDayTitle").value = ""; document.getElementById("newDayDate").value = "";
         }
 
+        // Theme-Synced Custom Voice Message Player
+        const activeAudios = {};
+        const wavePattern = [28, 52, 35, 78, 92, 48, 66, 100, 58, 38, 84, 72, 44, 96, 62, 34, 80, 54, 70, 42, 60, 30];
+        function buildVoicePlayerHTML(id, url) {
+            const bars = wavePattern.map((h, i) => `<span class="voice-bar" data-idx="${i}" style="height:${Math.round(h * 0.28)}px;"></span>`).join("");
+            return `
+                <div class="voice-msg" id="vm-${id}" onclick="event.stopPropagation()">
+                    <button type="button" class="voice-play-btn" onclick="toggleVoicePlay('${id}', '${url}')">
+                        <svg class="v-ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="v-ico-pause hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    </button>
+                    <div style="flex:1;min-width:0;">
+                        <div class="voice-bars" onclick="seekVoice('${id}', event)">${bars}</div>
+                        <div class="voice-dur" id="vd-${id}">0:00</div>
+                    </div>
+                </div>`;
+        }
+        function fmtDur(sec) { if (!isFinite(sec)) return "0:00"; const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return `${m}:${s < 10 ? "0" : ""}${s}`; }
+        function toggleVoicePlay(id, url) {
+            const wrap = document.getElementById("vm-" + id); if (!wrap) return;
+            const playIco = wrap.querySelector(".v-ico-play"), pauseIco = wrap.querySelector(".v-ico-pause");
+            const durEl = document.getElementById("vd-" + id), bars = wrap.querySelectorAll(".voice-bar");
+            Object.keys(activeAudios).forEach(k => {
+                if (k !== id && !activeAudios[k].paused) {
+                    activeAudios[k].pause();
+                    const ow = document.getElementById("vm-" + k);
+                    if (ow) { ow.querySelector(".v-ico-play").classList.remove("hidden"); ow.querySelector(".v-ico-pause").classList.add("hidden"); }
+                }
+            });
+            if (!activeAudios[id]) {
+                const audio = new Audio(url); activeAudios[id] = audio;
+                audio.addEventListener("loadedmetadata", () => { durEl.textContent = fmtDur(audio.duration); });
+                audio.addEventListener("timeupdate", () => {
+                    const activeCount = Math.round((audio.duration ? audio.currentTime / audio.duration : 0) * bars.length);
+                    bars.forEach((b, i) => b.classList.toggle("active", i < activeCount));
+                    durEl.textContent = fmtDur(audio.currentTime);
+                });
+                audio.addEventListener("ended", () => {
+                    playIco.classList.remove("hidden"); pauseIco.classList.add("hidden");
+                    bars.forEach(b => b.classList.remove("active")); durEl.textContent = fmtDur(audio.duration);
+                });
+            }
+            const a = activeAudios[id];
+            if (a.paused) { a.play(); playIco.classList.add("hidden"); pauseIco.classList.remove("hidden"); }
+            else { a.pause(); playIco.classList.remove("hidden"); pauseIco.classList.add("hidden"); }
+        }
+        function seekVoice(id, e) {
+            const a = activeAudios[id]; if (!a || !a.duration) return;
+            const r = e.currentTarget.getBoundingClientRect();
+            a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * a.duration;
+        }
+
         // Notification Sound & Unread Badge
-        let unreadCount = 0;
-        const baseTitle = "2 Moon";
+        let unreadCount = 0; const baseTitle = "2 Moon";
         function playPopSound() {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1170,7 +1359,6 @@
             b.className = `msg ${isMe ? "me" : "other"} ${msg.type === "image" && !msg.viewOnce ? "img-bubble" : ""}`;
             b.onclick = () => selectMessage(id);
 
-            // Double-Tap to Like (❤️)
             let lastTap = 0;
             b.addEventListener("touchend", e => {
                 const now = Date.now();
@@ -1192,7 +1380,7 @@
                 else html += `<div class="vo-pill" onclick="openViewOnce('${id}',event)">① ${msg.type === "image" ? "Photo" : "Message"}</div>`;
             } else if (msg.type === "text") html += `<span>${fmtText(msg.text)}</span>`;
             else if (msg.type === "image") html += `<img src="${msg.url}" loading="lazy" onclick="event.stopPropagation(); dpImgEl.src=this.src; dpImgEl.classList.remove('zoomed'); openOverlay('dpViewer');">`;
-            else if (msg.type === "audio") html += `<audio src="${msg.url}" controls onclick="event.stopPropagation()"></audio>`;
+            else if (msg.type === "audio") html += buildVoicePlayerHTML(id, msg.url);
             else if (msg.type === "location") html += `<div class="special-card" onclick="event.stopPropagation()">📍 <strong>Location</strong><br><a href="https://www.google.com/maps?q=${msg.lat},${msg.lng}" target="_blank">Open Maps ↗</a></div>`;
             else if (msg.type === "contact") html += `<div class="special-card" onclick="event.stopPropagation()">👤 <strong>${esc(msg.name)}</strong><br><a href="tel:${esc(msg.phone)}">${esc(msg.phone)}</a></div>`;
             else if (msg.type === "document") html += `<div class="special-card" onclick="event.stopPropagation()">📄 <strong>${esc(msg.fileName)}</strong><br><a href="${msg.url}" download="${esc(msg.fileName)}">Download ⬇</a></div>`;
@@ -1213,7 +1401,6 @@
             b.innerHTML = html;
             row.appendChild(b);
 
-            // Swipe-to-Reply
             let sx = 0, sy = 0, dx = 0, sw = false;
             row.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; sw = false; row.style.transition = "none"; }, { passive: true });
             row.addEventListener("touchmove", e => {
@@ -1253,17 +1440,17 @@
             closeTopOverlay();
             if (activeVoId) { messagesRef.child(activeVoId).update({ voOpened: true, text: "", url: "" }); activeVoId = null; }
         }
-        ["galleryInput", "cameraInput"].forEach(id => document.getElementById(id).addEventListener("change", e => {
-            const f = e.target.files[0]; if (!f) return;
+        function handleChatImage(input) {
+            const f = input.files && input.files[0]; if (!f) return;
             const st = document.getElementById("uploadStatus"); st.classList.remove("hidden"); st.textContent = "Sending photo...";
-            compressImage(f, 900, 0.65, url => pushMsg({ type: "image", url }).then(() => { st.classList.add("hidden"); e.target.value = ""; }));
-        }));
-        document.getElementById("docInput").addEventListener("change", e => {
-            const f = e.target.files[0]; if (!f || f.size > 1.2 * 1024 * 1024) { alert("Max 1.2 MB"); return; }
+            compressImage(f, 900, 0.65, url => pushMsg({ type: "image", url }).then(() => { st.classList.add("hidden"); input.value = ""; }));
+        }
+        function handleDocUpload(input) {
+            const f = input.files && input.files[0]; if (!f || f.size > 1.2 * 1024 * 1024) { alert("Max 1.2 MB"); return; }
             const r = new FileReader();
-            r.onload = ev => { pushMsg({ type: "document", fileName: f.name, url: ev.target.result }); e.target.value = ""; };
+            r.onload = ev => { pushMsg({ type: "document", fileName: f.name, url: ev.target.result }); input.value = ""; };
             r.readAsDataURL(f);
-        });
+        }
         function sendLocation() {
             closePanels();
             navigator.geolocation.getCurrentPosition(p => pushMsg({ type: "location", lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6) }), () => alert("Location denied"));
