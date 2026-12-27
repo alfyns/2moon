@@ -377,14 +377,24 @@
         <p id="error1" class="error"></p>
     </div>
 
-    <!-- Step 2: Date Verification -->
+    <!-- Step 2: Special Date Verification -->
     <div id="step2" class="lock-card hidden">
         <div class="moon-icon">🌘</div>
-        <h2>Verification</h2>
-        <p>When did we start talking?</p>
+        <h2>Special Date</h2>
+        <p>Enter special date</p>
         <input type="date" id="dateInput">
-        <button onclick="verifyDate()">Unlock Chat</button>
+        <button onclick="verifyDate()">Next</button>
         <p id="error2" class="error"></p>
+    </div>
+
+    <!-- Step 3: Separate Personal Password -->
+    <div id="step3" class="lock-card hidden">
+        <div class="moon-icon">🔐</div>
+        <h2>Secret Password</h2>
+        <p id="passPrompt">Enter your personal password</p>
+        <input type="password" id="passInput" placeholder="Enter password..." autocomplete="off">
+        <button onclick="verifyPassword()">Unlock Chat</button>
+        <p id="error3" class="error"></p>
     </div>
 
     <!-- WhatsApp Clone App - Blood Moon Theme -->
@@ -452,10 +462,15 @@
         const statusRef = db.ref("wa_clone/status");
 
         // ==========================================
-        // 2. SECURITY LOCK LOGIC
+        // 2. SECURITY LOCK LOGIC (Name + Special Date + Separate Password)
         // ==========================================
         const allowedNames = ["rosemary", "rose", "alfy n s", "alfy", "ammu"];
         const secretDate = "2026-09-08";
+
+        const userPasswords = {
+            alfy: "alfy0908",   // Alfy's password
+            rose: "rose0908"    // Rosemary (Ammu)'s password
+        };
 
         let currentUser = "";
         let userRole = "";
@@ -486,14 +501,28 @@
             const val = document.getElementById("dateInput").value;
             if (val === secretDate) {
                 document.getElementById("step2").classList.add("hidden");
-                document.getElementById("chatApp").classList.remove("hidden");
-                initChat();
+                document.getElementById("step3").classList.remove("hidden");
+                document.getElementById("passPrompt").textContent = `Enter password for ${userRole === "alfy" ? "Alfy" : "Rosemary"}`;
+                document.getElementById("passInput").focus();
             } else {
                 document.getElementById("error2").textContent = "Wrong date!";
             }
         }
 
+        function verifyPassword() {
+            const enteredPass = document.getElementById("passInput").value;
+            if (enteredPass === userPasswords[userRole]) {
+                document.getElementById("error3").textContent = "";
+                document.getElementById("step3").classList.add("hidden");
+                document.getElementById("chatApp").classList.remove("hidden");
+                initChat();
+            } else {
+                document.getElementById("error3").textContent = "Wrong password!";
+            }
+        }
+
         document.getElementById("nameInput").addEventListener("keypress", e => { if (e.key === "Enter") verifyName(); });
+        document.getElementById("passInput").addEventListener("keypress", e => { if (e.key === "Enter") verifyPassword(); });
 
         // ==========================================
         // 3. ONLINE / TYPING STATUS
