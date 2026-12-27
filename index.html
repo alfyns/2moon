@@ -426,7 +426,7 @@
     <div id="step3" class="lock-card hidden">
         <h2>Secret Password</h2>
         <p id="passPrompt">Enter password</p>
-        <input type="password" id="passInput" placeholder="Password..." autocomplete="off">
+        <input type="password" id="passInput" placeholder="Password..." autocomplete="new-password">
         <button onclick="verifyPassword()">Unlock</button>
         <div id="error3" class="error"></div>
     </div>
@@ -535,12 +535,10 @@
             <div class="attach-item" onclick="openOverlay('pollModal')"><div class="attach-icon">📊</div><span>Poll</span></div>
         </div>
 
-        <!-- File Inputs (mobile-safe offscreen positioning, pointer-events active) -->
+        <!-- File Inputs (mobile-safe offscreen positioning) -->
         <input type="file" id="galleryInput" accept="image/*" class="file-input-hidden">
         <input type="file" id="cameraInput" accept="image/*" capture="environment" class="file-input-hidden">
         <input type="file" id="docInput" accept=".pdf,.doc,.docx,.txt,.zip,.csv,.png,.jpg,.jpeg" class="file-input-hidden">
-        <input type="file" id="wallpaperFileInput" accept="image/*" class="file-input-hidden">
-        <input type="file" id="profilePhotoInput" accept="image/*" class="file-input-hidden">
 
         <!-- Composer -->
         <div class="input-wrapper">
@@ -594,7 +592,7 @@
                 <div class="theme-tile" style="background:linear-gradient(160deg,#3b0764,#020617)" onclick="setPresetWallpaper('night')">Midnight</div>
                 <div class="theme-tile" style="background:linear-gradient(160deg,#7c2d12,#0c0a09)" onclick="setPresetWallpaper('sunset')">Sunset</div>
                 <div class="theme-tile" style="background:linear-gradient(160deg,#064e3b,#09090b)" onclick="setPresetWallpaper('forest')">Forest</div>
-                <button type="button" class="theme-tile" style="background:#272b33;border:1px solid rgba(255,255,255,0.16);" onclick="document.getElementById('wallpaperFileInput').click()">＋ Photo</button>
+                <button type="button" class="theme-tile" style="background:#272b33;border:1px solid rgba(255,255,255,0.16);" onclick="uploadWallpaper()">＋ Photo</button>
             </div>
             <label style="display:flex;justify-content:space-between;font-size:13px;align-items:center;">
                 <span>Black &amp; White</span>
@@ -641,7 +639,7 @@
             <div class="profile-dp-box" onclick="openDpViewer()">
                 <span id="profDpLetter">A</span>
                 <img id="profDpImg" class="hidden" alt="DP">
-                <button type="button" id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation(); document.getElementById('profilePhotoInput').click();" title="Change DP">
+                <button type="button" id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation(); uploadProfileDP();" title="Change DP">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                 </button>
             </div>
@@ -805,7 +803,7 @@
         document.getElementById("nameInput").addEventListener("keypress", e => { if (e.key === "Enter") verifyName(); });
         document.getElementById("passInput").addEventListener("keypress", e => { if (e.key === "Enter") verifyPassword(); });
 
-        // Theme Engine (Fixed Button Colors + Instant Wallpaper Preview)
+        // Theme Engine
         let themeScope = localStorage.getItem("moon_theme_scope") || "both";
         let sharedThemeCache = null;
         const presetWPs = {
@@ -878,31 +876,56 @@
             r.readAsDataURL(file);
         }
 
-        // Wallpaper Upload (Mobile-safe + Status Feedback)
-        document.getElementById("wallpaperFileInput").addEventListener("change", e => {
-            const f = e.target.files[0]; if (!f) return;
-            const st = document.getElementById("uploadStatus");
-            st.classList.remove("hidden"); st.textContent = "Setting wallpaper...";
-            compressImage(f, 800, 0.6, url => {
+        // Dynamic File Picker (reliable on Android Chrome)
+        function pickImageAndUpload(maxDim, quality, onDone) {
+            const input = document.createElement("input");
+            input.type = "file";
+            input.accept = "image/*";
+            input.onchange = e => {
+                const file = e.target.files[0];
+                if (!file) return;
+                compressImage(file, maxDim, quality, url => onDone(url));
+            };
+            input.click();
+        }
+
+        function uploadWallpaper() {
+            pickImageAndUpload(800, 0.6, url => {
                 document.getElementById("chatWallpaper").style.backgroundImage = `url(${url})`;
                 document.documentElement.style.setProperty("--wp-dim", "0.32");
                 if (themeScope === "both") {
                     themeRef.update({ wpType: "image", wpVal: url, dim: 32 })
-                        .then(() => { st.textContent = "Wallpaper updated!"; setTimeout(() => st.classList.add("hidden"), 1500); })
-                        .catch(err => { st.textContent = "Failed: " + err.message; });
+                        .then(() => alert("Wallpaper updated!"))
+                        .catch(err => alert("Firebase error: " + err.message));
                 } else {
                     try {
                         const u = { ...getLocalTheme(), wpType: "image", wpVal: url, dim: 32 };
                         localStorage.setItem("moon_local_theme", JSON.stringify(u));
                         applyThemeData(u);
-                        st.textContent = "Wallpaper updated!"; setTimeout(() => st.classList.add("hidden"), 1500);
-                    } catch { st.textContent = "Photo too large for device storage."; }
+                        alert("Wallpaper updated!");
+                    } catch {
+                        alert("Photo too large for device storage.");
+                    }
                 }
-                e.target.value = "";
             });
-        });
+        }
 
-        // Profiles & DP Upload (Mobile-safe + Instant Preview)
+        function uploadProfileDP() {
+            pickImageAndUpload(400, 0.68, url => {
+                const img = document.getElementById("profDpImg");
+                const lt = document.getElementById("profDpLetter");
+                if (img && lt) {
+                    img.src = url;
+                    img.classList.remove("hidden");
+                    lt.classList.add("hidden");
+                }
+                profilesRef.child(userRole).update({ dp: url })
+                    .then(() => alert("Profile photo updated!"))
+                    .catch(err => alert("DP error: " + err.message));
+            });
+        }
+
+        // Profiles
         let profilesCache = { alfy: { name: "Alfy" }, rose: { name: "Rosemary 💕" } }, viewingRole = "alfy";
         profilesRef.on("value", s => {
             const v = s.val() || {};
@@ -943,15 +966,6 @@
             if (!dpImgEl.src) return;
             const a = document.createElement("a"); a.href = dpImgEl.src; a.download = "2moon-image.jpg"; a.click();
         }
-        document.getElementById("profilePhotoInput").addEventListener("change", e => {
-            const f = e.target.files[0]; if (!f) return;
-            compressImage(f, 400, 0.68, url => {
-                const img = document.getElementById("profDpImg"), lt = document.getElementById("profDpLetter");
-                if (img && lt) { img.src = url; img.classList.remove("hidden"); lt.classList.add("hidden"); }
-                profilesRef.child(userRole).update({ dp: url }).catch(err => alert("DP upload failed: " + err.message));
-                e.target.value = "";
-            });
-        });
 
         // Special Days & Birthdays
         const defaultSpecialDays = {
