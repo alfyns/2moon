@@ -26,7 +26,7 @@
         html, body { width: 100%; height: 100dvh; overflow: hidden; background: var(--bg-base); color: #f4f4f5; }
         body { display: flex; justify-content: center; align-items: center; }
         .hidden { display: none !important; }
-        .file-input-hidden { position: fixed; left: -9999px; top: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+        .file-input-hidden { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; z-index: -1; }
 
         /* Splash Screen */
         #splashScreen {
@@ -527,15 +527,15 @@
 
         <!-- Attachment Popup -->
         <div id="attachMenu" class="hidden">
-            <label for="galleryInput" class="attach-item" onclick="closePanels()"><div class="attach-icon">🖼️</div><span>Gallery</span></label>
-            <label for="cameraInput" class="attach-item" onclick="closePanels()"><div class="attach-icon">📷</div><span>Camera</span></label>
+            <button type="button" class="attach-item" style="background:none;border:none;" onclick="closePanels(); document.getElementById('galleryInput').click();"><div class="attach-icon">🖼️</div><span>Gallery</span></button>
+            <button type="button" class="attach-item" style="background:none;border:none;" onclick="closePanels(); document.getElementById('cameraInput').click();"><div class="attach-icon">📷</div><span>Camera</span></button>
             <div class="attach-item" onclick="sendLocation()"><div class="attach-icon">📍</div><span>Location</span></div>
             <div class="attach-item" onclick="openOverlay('contactModal')"><div class="attach-icon">👤</div><span>Contact</span></div>
-            <label for="docInput" class="attach-item" onclick="closePanels()"><div class="attach-icon">📄</div><span>Document</span></label>
+            <button type="button" class="attach-item" style="background:none;border:none;" onclick="closePanels(); document.getElementById('docInput').click();"><div class="attach-icon">📄</div><span>Document</span></button>
             <div class="attach-item" onclick="openOverlay('pollModal')"><div class="attach-icon">📊</div><span>Poll</span></div>
         </div>
 
-        <!-- File Inputs (mobile-safe offscreen positioning) -->
+        <!-- File Inputs (mobile-safe offscreen positioning, pointer-events active) -->
         <input type="file" id="galleryInput" accept="image/*" class="file-input-hidden">
         <input type="file" id="cameraInput" accept="image/*" capture="environment" class="file-input-hidden">
         <input type="file" id="docInput" accept=".pdf,.doc,.docx,.txt,.zip,.csv,.png,.jpg,.jpeg" class="file-input-hidden">
@@ -553,9 +553,9 @@
                 <button class="icon-btn" onclick="toggleAttachMenu()" title="Attach">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                 </button>
-                <label for="cameraInput" class="icon-btn" title="Camera">
+                <button type="button" class="icon-btn" onclick="document.getElementById('cameraInput').click()" title="Camera">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                </label>
+                </button>
             </div>
             <button id="actionBtn" class="fab-btn" onclick="handleActionBtn()" title="Voice / Send"></button>
         </div>
@@ -594,7 +594,7 @@
                 <div class="theme-tile" style="background:linear-gradient(160deg,#3b0764,#020617)" onclick="setPresetWallpaper('night')">Midnight</div>
                 <div class="theme-tile" style="background:linear-gradient(160deg,#7c2d12,#0c0a09)" onclick="setPresetWallpaper('sunset')">Sunset</div>
                 <div class="theme-tile" style="background:linear-gradient(160deg,#064e3b,#09090b)" onclick="setPresetWallpaper('forest')">Forest</div>
-                <label for="wallpaperFileInput" class="theme-tile" style="background:#272b33">＋ Photo</label>
+                <button type="button" class="theme-tile" style="background:#272b33;border:1px solid rgba(255,255,255,0.16);" onclick="document.getElementById('wallpaperFileInput').click()">＋ Photo</button>
             </div>
             <label style="display:flex;justify-content:space-between;font-size:13px;align-items:center;">
                 <span>Black &amp; White</span>
@@ -641,7 +641,9 @@
             <div class="profile-dp-box" onclick="openDpViewer()">
                 <span id="profDpLetter">A</span>
                 <img id="profDpImg" class="hidden" alt="DP">
-                <label for="profilePhotoInput" id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation()">📷</label>
+                <button type="button" id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation(); document.getElementById('profilePhotoInput').click();" title="Change DP">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
             </div>
         </div>
         <div class="profile-row" onclick="editProfileField('name','Name')"><div><div class="profile-row-label">Name</div><div class="profile-row-val" id="profNameVal"></div></div></div>
