@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Crimson Moon // Private Space</title>
     <style>
+        :root {
+            --my-bubble: #721c30;
+            --my-bubble-text: #f9f2f4;
+            --other-bubble: #262629;
+            --other-bubble-text: #f2f2f2;
+            --accent: #c83e5b;
+            --tick-read: #38bdf8;
+            --wallpaper-dim: rgba(0, 0, 0, 0.32);
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         body {
             background-color: #030305;
@@ -44,10 +54,7 @@
             height: 240px;
             border-radius: 50%;
             background: radial-gradient(circle at 35% 35%, #ff4d6d 0%, #c9184a 38%, #590d22 72%, #1a0208 100%);
-            box-shadow:
-                0 0 60px rgba(255, 23, 68, 0.45),
-                0 0 120px rgba(201, 24, 74, 0.25),
-                inset -24px -24px 45px rgba(0, 0, 0, 0.78);
+            box-shadow: 0 0 60px rgba(255, 23, 68, 0.45), 0 0 120px rgba(201, 24, 74, 0.25), inset -24px -24px 45px rgba(0, 0, 0, 0.78);
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
@@ -55,16 +62,6 @@
             pointer-events: none;
             opacity: 0.85;
             animation: moonPulse 6s ease-in-out infinite alternate;
-        }
-        .blood-moon::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background-image:
-                radial-gradient(circle at 28% 30%, rgba(0,0,0,0.22) 8%, transparent 18%),
-                radial-gradient(circle at 65% 58%, rgba(0,0,0,0.28) 12%, transparent 25%),
-                radial-gradient(circle at 48% 72%, rgba(0,0,0,0.2) 6%, transparent 15%);
         }
         @keyframes moonPulse {
             from { box-shadow: 0 0 55px rgba(255, 23, 68, 0.35), 0 0 100px rgba(201, 24, 74, 0.2), inset -24px -24px 45px rgba(0, 0, 0, 0.8); }
@@ -86,280 +83,154 @@
             text-align: center;
             border: 1px solid rgba(255, 23, 68, 0.55);
         }
-        .lock-card .moon-icon {
-            font-size: 32px;
-            margin-bottom: 6px;
-            filter: drop-shadow(0 0 10px rgba(255, 23, 68, 0.8));
-        }
-        .lock-card h2 {
-            color: #ff1744;
-            margin-bottom: 8px;
-            font-weight: 700;
-            font-size: 21px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(255, 23, 68, 0.55);
-        }
+        .lock-card .moon-icon { font-size: 32px; margin-bottom: 6px; filter: drop-shadow(0 0 10px rgba(255, 23, 68, 0.8)); }
+        .lock-card h2 { color: #ff1744; margin-bottom: 8px; font-weight: 700; font-size: 21px; letter-spacing: 1.5px; text-transform: uppercase; text-shadow: 0 0 10px rgba(255, 23, 68, 0.55); }
         .lock-card p { color: #b8a8ad; font-size: 13px; margin-bottom: 20px; }
-        .lock-card input {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 8px;
-            border: 1px solid #4a1522;
-            background-color: rgba(18, 10, 14, 0.9);
-            color: #ffffff;
-            font-size: 16px;
-            margin-bottom: 16px;
-            outline: none;
-            transition: 0.2s;
-        }
-        .lock-card input:focus {
-            border-color: #ff1744;
-            box-shadow: 0 0 10px rgba(255, 23, 68, 0.4);
-        }
-        .lock-card button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(90deg, #ff1744, #b71c1c);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 0 16px rgba(255, 23, 68, 0.45);
-        }
+        .lock-card input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #4a1522; background-color: rgba(18, 10, 14, 0.9); color: #ffffff; font-size: 16px; margin-bottom: 16px; outline: none; transition: 0.2s; }
+        .lock-card input:focus { border-color: #ff1744; box-shadow: 0 0 10px rgba(255, 23, 68, 0.4); }
+        .lock-card button { width: 100%; padding: 12px; background: linear-gradient(90deg, #ff1744, #b71c1c); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; box-shadow: 0 0 16px rgba(255, 23, 68, 0.45); }
         .error { color: #ff5252; font-size: 13px; margin-top: 10px; min-height: 18px; }
 
         /* Main Chat Container */
-        #chatApp {
-            width: 100%;
-            max-width: 500px;
-            height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            background: rgba(5, 3, 6, 0.62);
-            position: relative;
-            z-index: 2;
-            border-left: 1px solid rgba(255, 23, 68, 0.18);
-            border-right: 1px solid rgba(255, 23, 68, 0.18);
-        }
+        #chatApp { width: 100%; max-width: 500px; height: 100dvh; display: flex; flex-direction: column; background-color: #0b0b0e; position: relative; z-index: 2; overflow: hidden; }
+        #chatWallpaper { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; pointer-events: none; transition: filter 0.3s ease; }
+        #chatWallpaper.bw { filter: grayscale(100%) contrast(1.06); }
+        #chatWallpaperDim { position: absolute; inset: 0; background: var(--wallpaper-dim); z-index: 1; pointer-events: none; }
 
         /* Header */
-        .chat-header {
-            background: rgba(14, 6, 10, 0.88);
-            backdrop-filter: blur(10px);
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 10;
-            border-bottom: 1px solid rgba(255, 23, 68, 0.35);
-            box-shadow: 0 2px 14px rgba(255, 23, 68, 0.15);
-        }
-        .header-left { display: flex; align-items: center; gap: 12px; }
-        .avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #ff4d6d, #6a0016);
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #ff5252;
-            box-shadow: 0 0 12px rgba(255, 23, 68, 0.5);
-        }
-        .header-info h3 { font-size: 16px; font-weight: 600; color: #f5f5f5; letter-spacing: 0.4px; }
-        .header-info span { font-size: 12px; color: #a68c94; }
-        .status-typing { color: #ff1744 !important; font-weight: 600; text-shadow: 0 0 6px rgba(255, 23, 68, 0.6); }
+        .chat-header { background: rgba(11, 11, 14, 0.94); backdrop-filter: blur(10px); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; z-index: 10; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .header-left { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+        .avatar { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ff4d6d, #6a0016); color: #ffffff; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.25); overflow: hidden; flex-shrink: 0; }
+        .header-info h3 { font-size: 16px; font-weight: 600; color: #f5f5f5; letter-spacing: 0.2px; }
+        .header-info span { font-size: 12px; color: #a1a1aa; }
+        .status-typing { color: var(--accent) !important; font-weight: 600; }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .header-actions button { background: none; border: none; color: #e4e4e7; font-size: 18px; cursor: pointer; padding: 4px; }
+
+        /* Pinned Message Banner */
+        #pinnedBanner { position: relative; z-index: 9; background: rgba(20, 20, 24, 0.94); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 7px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: #e4e4e7; cursor: pointer; }
+        #pinnedBanner button { background: none; border: none; color: #a1a1aa; font-size: 15px; cursor: pointer; }
 
         /* Messages Area */
-        .chat-messages {
-            flex: 1;
-            padding: 14px 12px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            background: transparent;
-        }
+        .chat-messages { flex: 1; padding: 12px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 2; background: transparent; }
 
-        /* Message Bubble */
-        .msg-row { display: flex; width: 100%; }
+        /* Swipe-to-Reply & Message Rows */
+        .msg-row { display: flex; width: 100%; position: relative; transition: transform 0.18s ease; touch-action: pan-y; }
         .msg-row.me { justify-content: flex-end; }
         .msg-row.other { justify-content: flex-start; }
+        .msg-row.has-reaction { margin-bottom: 12px; }
+        .swipe-reply-icon { position: absolute; left: -34px; top: 50%; transform: translateY(-50%) scale(0.6); width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; opacity: 0; transition: opacity 0.15s, transform 0.15s; pointer-events: none; }
+        .msg-row.swiping .swipe-reply-icon { opacity: 1; transform: translateY(-50%) scale(1); }
 
-        .msg {
-            max-width: 80%;
-            padding: 7px 10px;
-            border-radius: 10px;
-            font-size: 14.5px;
-            line-height: 1.35;
-            position: relative;
-            word-wrap: break-word;
-            cursor: pointer;
-            backdrop-filter: blur(8px);
-        }
-        .msg.me {
-            background: rgba(52, 8, 18, 0.86);
-            color: #fff0f3;
-            border: 1px solid rgba(255, 23, 68, 0.6);
-            border-top-right-radius: 2px;
-            box-shadow: 0 0 10px rgba(255, 23, 68, 0.16);
-        }
-        .msg.other {
-            background: rgba(18, 14, 18, 0.86);
-            color: #f0e8eb;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top-left-radius: 2px;
-        }
-        .reply-preview {
-            background-color: rgba(0, 0, 0, 0.35);
-            border-left: 3px solid #ff1744;
-            padding: 4px 8px;
-            border-radius: 4px;
-            margin-bottom: 5px;
-            font-size: 12.5px;
-            color: #d6c8cc;
-        }
-        .reply-preview strong { display: block; color: #ff4d6d; font-size: 11px; }
-        .msg img {
-            max-width: 100%;
-            border-radius: 6px;
-            margin-top: 2px;
-            margin-bottom: 4px;
-            display: block;
-            border: 1px solid rgba(255, 23, 68, 0.35);
-        }
-        .msg audio {
-            width: 220px;
-            height: 36px;
-            margin-top: 2px;
-        }
-        .msg-meta {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 4px;
-            font-size: 10.5px;
-            color: #a68c94;
-            margin-top: 3px;
-            float: right;
-            margin-left: 8px;
-        }
-        .msg.me .msg-meta { color: #e0aeb8; }
-        .ticks { font-size: 12px; letter-spacing: -2px; }
-        .ticks.read { color: #ff1744; text-shadow: 0 0 6px rgba(255, 23, 68, 0.8); }
+        /* Message Bubbles */
+        .msg { max-width: 82%; padding: 7px 11px 6px 11px; border-radius: 16px; font-size: 14.5px; line-height: 1.38; position: relative; word-wrap: break-word; cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+        .msg.me { background: var(--my-bubble); color: var(--my-bubble-text); border-top-right-radius: 4px; }
+        .msg.other { background: var(--other-bubble); color: var(--other-bubble-text); border-top-left-radius: 4px; }
+        .fwd-label { font-size: 11px; color: rgba(255,255,255,0.6); font-style: italic; margin-bottom: 2px; }
+        .reply-preview { background-color: rgba(0, 0, 0, 0.28); border-left: 3px solid var(--accent); padding: 4px 8px; border-radius: 6px; margin-bottom: 5px; font-size: 12.5px; color: #e4e4e7; }
+        .reply-preview strong { display: block; color: #ff8a9b; font-size: 11px; }
+        .msg img { max-width: 100%; border-radius: 10px; margin-top: 2px; margin-bottom: 4px; display: block; }
+        .msg img.wa-emoji { width: 20px; height: 20px; vertical-align: -4px; display: inline-block; margin: 0 1px; border: none; border-radius: 0; }
+        .msg audio { width: 220px; height: 36px; margin-top: 2px; }
+        .msg-reactions { position: absolute; bottom: -12px; right: 8px; background: #1f2c34; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 1px 6px; font-size: 12px; display: flex; align-items: center; gap: 2px; z-index: 3; }
+        .msg-row.other .msg-reactions { right: auto; left: 8px; }
 
-        /* Action Bar */
-        #msgActionBar {
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            background: #14060a;
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 20;
-            border-bottom: 1px solid #ff1744;
-        }
-        #msgActionBar button {
-            background: none;
-            border: none;
-            color: #f5f5f5;
-            font-size: 15px;
-            cursor: pointer;
-            margin-left: 16px;
-        }
+        /* Special Cards */
+        .special-card { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 10px; min-width: 210px; margin-bottom: 4px; }
+        .special-card a { color: #ff8a9b; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 4px; font-size: 13px; }
+        .poll-option { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px; padding: 6px 9px; margin-top: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+        .poll-option.voted { border-color: #fff; background: rgba(255, 255, 255, 0.2); }
+
+        .msg-meta { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; font-size: 10.5px; color: rgba(255, 255, 255, 0.65); margin-top: 2px; float: right; margin-left: 8px; }
+        .ticks { font-size: 12px; letter-spacing: -2px; color: rgba(255, 255, 255, 0.55); }
+        .ticks.read { color: var(--tick-read); }
+
+        /* Top Action Bar & Reaction Bar */
+        #msgActionBar { position: absolute; top: 0; left: 0; right: 0; background: #141418; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; z-index: 35; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+        #msgActionBar button { background: none; border: none; color: #f5f5f5; font-size: 17px; cursor: pointer; margin-left: 12px; padding: 2px 4px; }
+        #reactionBar { position: absolute; top: 56px; left: 50%; transform: translateX(-50%); background: #202c33; border: 1px solid rgba(255,255,255,0.12); border-radius: 30px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; z-index: 40; box-shadow: 0 6px 24px rgba(0,0,0,0.65); }
+        #reactionBar span { font-size: 22px; cursor: pointer; transition: transform 0.12s; padding: 2px; }
+        #reactionBar span:active { transform: scale(1.25); }
+        #reactionBar .plus-react { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 16px; color: #e9edef; }
+        #actionDropdown { position: absolute; top: 50px; right: 10px; background: #233138; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; min-width: 190px; padding: 6px 0; z-index: 45; box-shadow: 0 8px 28px rgba(0,0,0,0.7); }
+        #actionDropdown button { width: 100%; text-align: left; background: none; border: none; color: #e9edef; padding: 11px 16px; font-size: 14.5px; cursor: pointer; }
+        #actionDropdown button:active { background: rgba(255,255,255,0.08); }
 
         /* Reply Banner */
-        #replyBanner {
-            background-color: rgba(20, 8, 12, 0.92);
-            padding: 8px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-left: 4px solid #ff1744;
-            margin: 0 8px 4px 8px;
-            border-radius: 6px;
-            font-size: 13px;
-        }
-        #replyBanner button { background: none; border: none; color: #b8a8ad; font-size: 18px; cursor: pointer; }
+        #replyBanner { position: relative; z-index: 20; background-color: rgba(24, 24, 28, 0.96); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--accent); margin: 0 8px 4px 8px; border-radius: 10px; font-size: 13px; }
+        #replyBanner button { background: none; border: none; color: #a1a1aa; font-size: 18px; cursor: pointer; }
+
+        /* WhatsApp-style Attachment Menu */
+        #attachMenu { position: absolute; bottom: 66px; left: 10px; right: 10px; background: rgba(24, 24, 28, 0.97); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 18px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; z-index: 30; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.75); }
+        .attach-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; color: #f0f0f2; font-size: 12px; }
+        .attach-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .ico-gallery { background: rgba(33, 150, 243, 0.22); }
+        .ico-camera { background: rgba(233, 30, 99, 0.22); }
+        .ico-location { background: rgba(0, 200, 83, 0.22); }
+        .ico-contact { background: rgba(0, 176, 255, 0.22); }
+        .ico-doc { background: rgba(124, 77, 255, 0.22); }
+        .ico-poll { background: rgba(255, 171, 0, 0.22); }
+
+        /* Emoji Picker Panel */
+        #emojiPanel { position: relative; z-index: 28; background: #121517; border-top: 1px solid rgba(255, 255, 255, 0.08); height: 265px; display: flex; flex-direction: column; }
+        .emoji-top-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: #171b1e; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        .emoji-search { flex: 1; margin: 0 10px; background: #23282c; border: none; border-radius: 18px; padding: 6px 12px; color: #e9edef; font-size: 13px; outline: none; }
+        .emoji-backspace { background: none; border: none; color: #aebac1; font-size: 18px; cursor: pointer; padding: 2px 6px; }
+        .emoji-grid { flex: 1; overflow-y: auto; padding: 8px 10px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-content: start; }
+        .emoji-item { display: flex; align-items: center; justify-content: center; height: 36px; border-radius: 8px; cursor: pointer; font-size: 24px; }
+        .emoji-item:active { background: rgba(255, 255, 255, 0.12); }
+        .emoji-item img { width: 26px; height: 26px; pointer-events: none; }
+        .emoji-cats { display: flex; justify-content: space-around; align-items: center; padding: 8px 4px; background: #171b1e; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        .emoji-cat-btn { background: none; border: none; font-size: 19px; opacity: 0.5; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+        .emoji-cat-btn.active { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+
+        /* Modals */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); display: flex; justify-content: center; align-items: center; z-index: 60; padding: 16px; }
+        .modal-box { background: #141417; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 20px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; max-height: 88dvh; overflow-y: auto; }
+        .modal-box h3 { color: #fff; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-box .sub-label { font-size: 12px; color: #a1a1aa; margin-top: 2px; }
+        .modal-box input[type="text"], .modal-box input[type="tel"] { padding: 10px 12px; border-radius: 10px; border: 1px solid #33333a; background: #0d0d10; color: #fff; outline: none; }
+        .color-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .color-swatch { width: 34px; height: 34px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.15s; }
+        .color-swatch.active { border-color: #fff; transform: scale(1.1); }
+        .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .theme-tile { height: 68px; border-radius: 10px; cursor: pointer; border: 2px solid rgba(255, 255, 255, 0.12); display: flex; align-items: flex-end; justify-content: center; padding: 4px; font-size: 10px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); background-size: cover; background-position: center; }
+        .toggle-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #e4e4e7; padding: 4px 0; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 4px; }
+        .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; }
+        .btn-cancel { background: #27272c; color: #e4e4e7; }
+        .btn-send { background: var(--my-bubble); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+
+        /* Profile Screen & DP Viewer */
+        .profile-screen { position: fixed; inset: 0; background: #0b0e11; z-index: 70; display: flex; flex-direction: column; overflow-y: auto; }
+        .profile-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #0b0e11; border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; z-index: 2; }
+        .profile-top-left { display: flex; align-items: center; gap: 16px; font-size: 19px; font-weight: 500; color: #e9edef; }
+        .profile-top button { background: none; border: none; color: #e9edef; font-size: 20px; cursor: pointer; }
+        .profile-dp-wrap { display: flex; justify-content: center; padding: 28px 0 22px 0; }
+        .profile-dp-box { position: relative; width: 168px; height: 168px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ff4d6d, #6a0016); display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 700; color: #fff; cursor: pointer; }
+        .profile-dp-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .profile-cam-btn { position: absolute; right: 4px; bottom: 4px; width: 48px; height: 48px; border-radius: 50%; background: #21c063; color: #0b0e11; border: 3px solid #0b0e11; font-size: 21px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .profile-list { padding: 8px 0 30px 0; }
+        .profile-row { display: flex; align-items: flex-start; gap: 22px; padding: 15px 22px; cursor: pointer; }
+        .profile-row:active { background: rgba(255,255,255,0.05); }
+        .profile-row-icon { font-size: 20px; color: #8696a0; width: 24px; text-align: center; margin-top: 2px; }
+        .profile-row-body { flex: 1; }
+        .profile-row-label { font-size: 13.5px; color: #e9edef; font-weight: 500; }
+        .profile-row-val { font-size: 14.5px; color: #8696a0; margin-top: 2px; word-break: break-word; }
+        .profile-row-val.green { color: #21c063; }
+        .dp-viewer { position: fixed; inset: 0; background: #000; z-index: 80; display: flex; flex-direction: column; }
+        .dp-viewer-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px; }
+        .dp-viewer-body img { max-width: 100%; max-height: 82dvh; object-fit: contain; }
 
         /* Bottom Input Bar */
-        .input-wrapper {
-            padding: 6px 8px 10px 8px;
-            background: rgba(12, 5, 8, 0.9);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(255, 23, 68, 0.25);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .input-box {
-            flex: 1;
-            background-color: rgba(26, 14, 18, 0.9);
-            border: 1px solid rgba(255, 23, 68, 0.28);
-            border-radius: 24px;
-            display: flex;
-            align-items: center;
-            padding: 4px 12px;
-            gap: 8px;
-        }
-        .input-box:focus-within { border-color: #ff1744; }
-        .input-box input[type="text"] {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: #f5f5f5;
-            font-size: 15px;
-            padding: 8px 4px;
-            outline: none;
-        }
-        .input-box button {
-            background: none;
-            border: none;
-            font-size: 20px;
-            color: #b8a8ad;
-            cursor: pointer;
-        }
-        .fab-btn {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #ff4d6d, #b71c1c);
-            color: #ffffff;
-            border: none;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            box-shadow: 0 0 14px rgba(255, 23, 68, 0.5);
-        }
-        .fab-btn.recording {
-            background: #ffffff;
-            color: #ff1744;
-            animation: pulse 1s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-            100% { transform: scale(1); }
-        }
-        #uploadStatus {
-            text-align: center;
-            font-size: 12px;
-            color: #ff4d6d;
-            padding: 4px;
-            background: rgba(18, 6, 10, 0.9);
-        }
+        .input-wrapper { padding: 6px 8px 10px 8px; background: transparent; display: flex; align-items: center; gap: 8px; position: relative; z-index: 26; }
+        .input-box { flex: 1; background-color: rgba(34, 34, 38, 0.95); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 26px; display: flex; align-items: center; padding: 4px 12px; gap: 8px; }
+        .input-box input[type="text"] { flex: 1; background: transparent; border: none; color: #f5f5f5; font-size: 15px; padding: 8px 4px; outline: none; }
+        .input-box button { background: none; border: none; font-size: 20px; color: #b4b4bc; cursor: pointer; }
+        .fab-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--my-bubble); color: #ffffff; border: none; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+        .fab-btn.recording { background: #ffffff; color: #ff1744; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+        #uploadStatus { position: relative; z-index: 20; text-align: center; font-size: 12px; color: #f9a8d4; padding: 4px; background: rgba(18, 12, 16, 0.92); }
     </style>
 </head>
 <body>
@@ -397,56 +268,263 @@
         <p id="error3" class="error"></p>
     </div>
 
-    <!-- WhatsApp Clone App - Blood Moon Theme -->
+    <!-- Main Chat App -->
     <div id="chatApp" class="hidden">
+        <div id="chatWallpaper"></div>
+        <div id="chatWallpaperDim"></div>
+
+        <!-- Top Action Bar -->
         <div id="msgActionBar" class="hidden">
-            <button onclick="clearSelection()" style="margin-left:0;">✕</button>
-            <div>
-                <button onclick="startReply()">↩ Reply</button>
-                <button id="deleteMsgBtn" onclick="deleteSelectedMsg()" style="color:#ff1744;">🗑 Delete</button>
+            <div style="display:flex;align-items:center;gap:14px;">
+                <button onclick="clearSelection()" style="margin-left:0;">←</button>
+                <span id="selectedCount" style="font-size:17px;font-weight:600;color:#fff;">1</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:2px;">
+                <button onclick="startReply()" title="Reply">↩</button>
+                <button id="starMsgBtn" onclick="toggleStarMsg()" title="Star">☆</button>
+                <button id="deleteMsgBtn" onclick="deleteSelectedMsg()" style="color:#ff5252;" title="Delete">🗑</button>
+                <button onclick="forwardSelectedMsg()" title="Forward">↪</button>
+                <button onclick="toggleActionDropdown()" title="More">⋮</button>
             </div>
         </div>
 
+        <!-- Reaction Bar -->
+        <div id="reactionBar" class="hidden">
+            <span onclick="reactToMsg('🎉')">🎉</span>
+            <span onclick="reactToMsg('🫂')">🫂</span>
+            <span onclick="reactToMsg('😘')">😘</span>
+            <span onclick="reactToMsg('😍')">😍</span>
+            <span onclick="reactToMsg('🙃')">🙃</span>
+            <span onclick="reactToMsg('🚶‍♂️')">🚶‍♂️</span>
+            <span class="plus-react" onclick="customReact()">＋</span>
+        </div>
+
+        <!-- 3-Dots Dropdown Menu -->
+        <div id="actionDropdown" class="hidden">
+            <button onclick="verifySecurityCode()">Verify security code</button>
+            <button onclick="showMsgInfo()">Info</button>
+            <button onclick="shareSelectedMsg()">Share</button>
+            <button id="pinMsgBtn" onclick="togglePinMsg()">Pin</button>
+        </div>
+
+        <!-- Chat Header -->
         <div class="chat-header">
-            <div class="header-left">
+            <div class="header-left" onclick="openProfile(peerRole)">
                 <div class="avatar" id="peerAvatar">R</div>
                 <div class="header-info">
                     <h3 id="peerName">Private Chat</h3>
                     <span id="peerStatus">offline</span>
                 </div>
             </div>
-            <button onclick="location.reload()" style="background:none;border:none;color:#ff4d6d;font-size:18px;cursor:pointer;" title="Lock">🔒</button>
+            <div class="header-actions">
+                <button onclick="openProfile(userRole)" title="My Profile">👤</button>
+                <button onclick="openModal('themeModal')" title="Chat Theme">🎨</button>
+                <button onclick="location.reload()" title="Lock">🔒</button>
+            </div>
         </div>
 
-        <div id="messagesContainer" class="chat-messages"></div>
-        <div id="uploadStatus" class="hidden">Sending media...</div>
+        <!-- Pinned Message Banner -->
+        <div id="pinnedBanner" class="hidden" onclick="scrollToPinned()">
+            <span id="pinnedText">📌 Pinned message</span>
+            <button onclick="event.stopPropagation(); unpinMsg()" title="Unpin">✕</button>
+        </div>
+
+        <div id="messagesContainer" class="chat-messages" onclick="closeAttachMenu(); document.getElementById('emojiPanel').classList.add('hidden');"></div>
+        <div id="uploadStatus" class="hidden">Sending...</div>
 
         <div id="replyBanner" class="hidden">
             <div>
-                <strong id="replySender" style="color:#ff4d6d; font-size:12px;"></strong>
-                <div id="replyText" style="color:#d6c8cc; font-size:12.5px;"></div>
+                <strong id="replySender" style="color:#ff8a9b; font-size:12px;"></strong>
+                <div id="replyText" style="color:#e4e4e7; font-size:12.5px;"></div>
             </div>
             <button onclick="cancelReply()">✕</button>
         </div>
 
+        <!-- Attachment Popup Menu (6 options) -->
+        <div id="attachMenu" class="hidden">
+            <div class="attach-item" onclick="triggerInput('galleryInput')"><div class="attach-icon ico-gallery">🖼️</div><span>Gallery</span></div>
+            <div class="attach-item" onclick="triggerInput('cameraInput')"><div class="attach-icon ico-camera">📷</div><span>Camera</span></div>
+            <div class="attach-item" onclick="sendLocation()"><div class="attach-icon ico-location">📍</div><span>Location</span></div>
+            <div class="attach-item" onclick="openModal('contactModal')"><div class="attach-icon ico-contact">👤</div><span>Contact</span></div>
+            <div class="attach-item" onclick="triggerInput('docInput')"><div class="attach-icon ico-doc">📄</div><span>Document</span></div>
+            <div class="attach-item" onclick="openModal('pollModal')"><div class="attach-icon ico-poll">📊</div><span>Poll</span></div>
+        </div>
+
+        <!-- Hidden File Inputs -->
+        <input type="file" id="galleryInput" accept="image/*" class="hidden">
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden">
+        <input type="file" id="docInput" accept=".pdf,.doc,.docx,.txt,.zip,.csv,.png,.jpg,.jpeg" class="hidden">
+        <input type="file" id="wallpaperFileInput" accept="image/*" class="hidden">
+        <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+
         <div class="input-wrapper">
             <div class="input-box">
-                <input type="file" id="mediaInput" accept="image/*" class="hidden">
-                <button onclick="document.getElementById('mediaInput').click()" title="Attach Photo">📎</button>
+                <button onclick="toggleEmojiPanel()" title="Emoji">😊</button>
                 <input type="text" id="msgInput" placeholder="Message" autocomplete="off">
+                <button onclick="toggleAttachMenu()" title="Attach">📎</button>
+                <button onclick="triggerInput('cameraInput')" title="Camera">📷</button>
             </div>
             <button id="actionBtn" class="fab-btn" onclick="handleActionBtn()">🎤</button>
         </div>
+
+        <!-- WhatsApp-style Emoji Picker Panel -->
+        <div id="emojiPanel" class="hidden">
+            <div class="emoji-top-bar">
+                <span style="color:#aebac1;font-size:16px;">🔍</span>
+                <input type="text" id="emojiSearch" class="emoji-search" placeholder="Search emojis..." oninput="renderEmojiGrid()">
+                <button class="emoji-backspace" onclick="emojiBackspace()" title="Backspace">⌫</button>
+            </div>
+            <div id="emojiGrid" class="emoji-grid"></div>
+            <div class="emoji-cats" id="emojiCats">
+                <button class="emoji-cat-btn active" onclick="switchEmojiCat('recent', this)" title="Recents">🕒</button>
+                <button class="emoji-cat-btn" onclick="switchEmojiCat('smileys', this)" title="Smileys">😀</button>
+                <button class="emoji-cat-btn" onclick="switchEmojiCat('love', this)" title="Love">💕</button>
+                <button class="emoji-cat-btn" onclick="switchEmojiCat('gestures', this)" title="Gestures">👍</button>
+                <button class="emoji-cat-btn" onclick="switchEmojiCat('nature', this)" title="Moon & Nature">🌕</button>
+                <button class="emoji-cat-btn" onclick="switchEmojiCat('symbols', this)" title="Symbols">🔥</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Firebase SDK (Only App + Realtime Database, NO paid Storage needed!) -->
+    <!-- Chat Theme Modal (Both of Us / Only Me) -->
+    <div id="themeModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h3>
+                <span>🎨 Chat Theme</span>
+                <button onclick="closeModal('themeModal')" style="background:none;border:none;color:#a1a1aa;font-size:18px;cursor:pointer;">✕</button>
+            </h3>
+            <div style="display:flex;gap:8px;background:#0d0d10;padding:4px;border-radius:10px;border:1px solid #27272c;">
+                <button id="scopeBothBtn" onclick="setThemeScope('both')" style="flex:1;padding:7px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:var(--my-bubble);color:#fff;">Both of Us 💕</button>
+                <button id="scopeMeBtn" onclick="setThemeScope('me')" style="flex:1;padding:7px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:#a1a1aa;">Only Me</button>
+            </div>
+            <div class="sub-label" id="themeScopeHint">Changes apply live for both Alfy &amp; Rosemary.</div>
+
+            <div class="sub-label" style="color:#fff;font-weight:600;margin-top:4px;">Chat Bubble Color</div>
+            <div class="color-row" id="bubbleSwatches">
+                <div class="color-swatch" style="background:#721c30;" onclick="setBubbleColor('#721c30', '#c83e5b')" title="Burgundy"></div>
+                <div class="color-swatch" style="background:#9b111e;" onclick="setBubbleColor('#9b111e', '#ff4d6d')" title="Crimson"></div>
+                <div class="color-swatch" style="background:#145c43;" onclick="setBubbleColor('#145c43', '#34d399')" title="Emerald"></div>
+                <div class="color-swatch" style="background:#1d4ed8;" onclick="setBubbleColor('#1d4ed8', '#60a5fa')" title="Ocean"></div>
+                <div class="color-swatch" style="background:#5b21b6;" onclick="setBubbleColor('#5b21b6', '#a78bfa')" title="Violet"></div>
+                <div class="color-swatch" style="background:#3f3f46;" onclick="setBubbleColor('#3f3f46', '#d4d4d8')" title="Slate"></div>
+            </div>
+
+            <div class="sub-label" style="color:#fff;font-weight:600;margin-top:6px;">Wallpaper</div>
+            <div class="theme-grid">
+                <div class="theme-tile" style="background:radial-gradient(circle at 50% 40%, #800f2f, #1a0308 65%, #050507);" onclick="setPresetWallpaper('moon')">Crimson Moon</div>
+                <div class="theme-tile" style="background:linear-gradient(160deg, #1b1b24, #09090d);" onclick="setPresetWallpaper('dark')">Dark Matte</div>
+                <div class="theme-tile" style="background:linear-gradient(160deg, #3b0764, #1e1b4b, #020617);" onclick="setPresetWallpaper('night')">Midnight</div>
+                <div class="theme-tile" style="background:linear-gradient(160deg, #7c2d12, #451a03, #0c0a09);" onclick="setPresetWallpaper('sunset')">Sunset</div>
+                <div class="theme-tile" style="background:linear-gradient(160deg, #064e3b, #022c22, #09090b);" onclick="setPresetWallpaper('forest')">Forest</div>
+                <div class="theme-tile" style="background:#27272c;" onclick="triggerInput('wallpaperFileInput')">＋ Photo</div>
+            </div>
+
+            <div class="toggle-row">
+                <span>Black &amp; White Wallpaper</span>
+                <input type="checkbox" id="bwToggle" onchange="toggleBWWallpaper()" style="width:18px;height:18px;accent-color:#c83e5b;">
+            </div>
+
+            <div class="sub-label" style="color:#fff;font-weight:600;margin-top:2px;display:flex;justify-content:space-between;">
+                <span>Wallpaper Dimming (Brightness)</span>
+                <span id="dimValueText">32%</span>
+            </div>
+            <input type="range" id="dimSlider" min="0" max="85" value="32" oninput="previewDim(this.value)" onchange="saveDim(this.value)" style="width:100%;accent-color:var(--accent);cursor:pointer;">
+
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="resetTheme()">Reset</button>
+                <button class="btn-send" onclick="closeModal('themeModal')">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profileScreen" class="profile-screen hidden">
+        <div class="profile-top">
+            <div class="profile-top-left">
+                <button onclick="closeProfile()">←</button>
+                <span id="profTitle">Profile</span>
+            </div>
+        </div>
+        <div class="profile-dp-wrap">
+            <div class="profile-dp-box" onclick="openDpViewer()">
+                <span id="profDpLetter">A</span>
+                <img id="profDpImg" class="hidden" alt="DP">
+                <button id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation(); triggerProfilePhoto()">📷</button>
+            </div>
+        </div>
+        <div class="profile-list">
+            <div class="profile-row" onclick="editProfileField('name', 'Name')">
+                <div class="profile-row-icon">👤</div>
+                <div class="profile-row-body"><div class="profile-row-label">Name</div><div class="profile-row-val" id="profNameVal">Alfy</div></div>
+            </div>
+            <div class="profile-row" onclick="editProfileField('about', 'About')">
+                <div class="profile-row-icon">ⓘ</div>
+                <div class="profile-row-body"><div class="profile-row-label">About</div><div class="profile-row-val green" id="profAboutVal">Set About</div></div>
+            </div>
+            <div class="profile-row" onclick="editProfileField('username', 'Username')">
+                <div class="profile-row-icon">@</div>
+                <div class="profile-row-body"><div class="profile-row-label">Username</div><div class="profile-row-val green" id="profUsernameVal">Reserve username</div></div>
+            </div>
+            <div class="profile-row" onclick="editProfileField('phone', 'Phone')">
+                <div class="profile-row-icon">📞</div>
+                <div class="profile-row-body"><div class="profile-row-label">Phone</div><div class="profile-row-val" id="profPhoneVal">Add phone</div></div>
+            </div>
+            <div class="profile-row" onclick="editProfileField('links', 'Links')">
+                <div class="profile-row-icon">🔗</div>
+                <div class="profile-row-body"><div class="profile-row-label">Links</div><div class="profile-row-val green" id="profLinksVal">Add links</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-screen Profile Picture Viewer -->
+    <div id="dpViewer" class="dp-viewer hidden">
+        <div class="profile-top">
+            <div class="profile-top-left">
+                <button onclick="closeDpViewer()">←</button>
+                <span>Profile picture</span>
+            </div>
+            <div style="display:flex;gap:18px;">
+                <button id="dpEditBtn" onclick="triggerProfilePhoto()" title="Edit">✏️</button>
+                <button onclick="shareDp()" title="Share">🔗</button>
+            </div>
+        </div>
+        <div class="dp-viewer-body"><img id="dpViewerImg" alt="Profile Picture"></div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h3>👤 Share Contact</h3>
+            <input type="text" id="contactName" placeholder="Contact Name">
+            <input type="tel" id="contactPhone" placeholder="Phone Number">
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('contactModal')">Cancel</button>
+                <button class="btn-send" onclick="sendContact()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Poll Modal -->
+    <div id="pollModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h3>📊 Create Poll</h3>
+            <input type="text" id="pollQuestion" placeholder="Ask a question...">
+            <input type="text" id="pollOpt1" placeholder="Option 1">
+            <input type="text" id="pollOpt2" placeholder="Option 2">
+            <input type="text" id="pollOpt3" placeholder="Option 3 (optional)">
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('pollModal')">Cancel</button>
+                <button class="btn-send" onclick="sendPoll()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Free RTDB only) -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
     <script>
-        // ==========================================
-        // 1. YOUR 2 MOON FIREBASE CONFIG (Singapore RTDB)
-        // ==========================================
+        // 1. FIREBASE CONFIG (2 Moon - Singapore RTDB)
         const firebaseConfig = {
             apiKey: "AIzaSyDKepVa91AVP79E9Unxkwcg5E4GQLcsMfk",
             authDomain: "moon-2k26.firebaseapp.com",
@@ -455,104 +533,236 @@
             messagingSenderId: "451169646199",
             appId: "1:451169646199:web:fe3d8c11ed227da4f57872"
         };
-
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
         const messagesRef = db.ref("wa_clone/messages");
         const statusRef = db.ref("wa_clone/status");
+        const themeRef = db.ref("wa_clone/theme");
+        const profilesRef = db.ref("wa_clone/profiles");
+        const pinnedRef = db.ref("wa_clone/pinned");
 
-        // ==========================================
-        // 2. SECURITY LOCK LOGIC (Name + Special Date + Separate Password)
-        // ==========================================
-        const allowedNames = ["rosemary", "rose", "alfy n s", "alfy", "ammu"];
-        const secretDate = "2026-09-08";
-
-        const userPasswords = {
-            alfy: "alfy0908",   // Alfy's password
-            rose: "rose0908"    // Rosemary (Ammu)'s password
+        // 2. THEME & WALLPAPER (Both of Us / Only Me + Dimming + B&W)
+        let themeScope = localStorage.getItem("moon_theme_scope") || "both";
+        let sharedThemeCache = null;
+        const presetWallpapers = {
+            moon: "radial-gradient(circle at 50% 42%, #7f0e2c 0%, #2a0610 52%, #09090d 100%)",
+            dark: "linear-gradient(160deg, #1b1b22, #09090d)",
+            night: "linear-gradient(160deg, #3b0764, #1e1b4b, #020617)",
+            sunset: "linear-gradient(160deg, #7c2d12, #451a03, #0c0a09)",
+            forest: "linear-gradient(160deg, #064e3b, #022c22, #09090b)"
         };
 
-        let currentUser = "";
-        let userRole = "";
-        let peerRole = "";
-
-        function verifyName() {
-            const raw = document.getElementById("nameInput").value.trim();
-            const lower = raw.toLowerCase();
-            if (allowedNames.includes(lower)) {
-                currentUser = raw;
-                if (lower.includes("alfy")) {
-                    userRole = "alfy"; peerRole = "rose";
-                    document.getElementById("peerName").textContent = "Rosemary";
-                    document.getElementById("peerAvatar").textContent = "R";
-                } else {
-                    userRole = "rose"; peerRole = "alfy";
-                    document.getElementById("peerName").textContent = "Alfy";
-                    document.getElementById("peerAvatar").textContent = "A";
-                }
-                document.getElementById("step1").classList.add("hidden");
-                document.getElementById("step2").classList.remove("hidden");
+        function updateScopeUI() {
+            const bothBtn = document.getElementById("scopeBothBtn");
+            const meBtn = document.getElementById("scopeMeBtn");
+            const hint = document.getElementById("themeScopeHint");
+            if (themeScope === "both") {
+                bothBtn.style.background = "var(--my-bubble)"; bothBtn.style.color = "#fff";
+                meBtn.style.background = "transparent"; meBtn.style.color = "#a1a1aa";
+                hint.textContent = "Changes apply live for both Alfy & Rosemary.";
             } else {
-                document.getElementById("error1").textContent = "Access Denied!";
+                meBtn.style.background = "var(--my-bubble)"; meBtn.style.color = "#fff";
+                bothBtn.style.background = "transparent"; bothBtn.style.color = "#a1a1aa";
+                hint.textContent = "Changes apply only on your device.";
             }
         }
+        function setThemeScope(scope) { themeScope = scope; localStorage.setItem("moon_theme_scope", scope); updateScopeUI(); applyActiveTheme(); }
+        function getLocalTheme() { try { return JSON.parse(localStorage.getItem("moon_local_theme") || "{}"); } catch { return {}; } }
+        function saveThemeChange(patch) {
+            if (themeScope === "both") themeRef.update(patch);
+            else {
+                const updated = { ...getLocalTheme(), ...patch };
+                localStorage.setItem("moon_local_theme", JSON.stringify(updated));
+                applyThemeData(updated);
+            }
+        }
+        function applyActiveTheme() { applyThemeData(themeScope === "me" ? { ...(sharedThemeCache || {}), ...getLocalTheme() } : sharedThemeCache); }
+        function applyThemeData(data) {
+            const bubble = (data && data.bubble) || "#721c30";
+            const accent = (data && data.accent) || "#c83e5b";
+            const wpType = (data && data.wpType) || "preset";
+            const wpVal = (data && data.wpVal) || "moon";
+            const isBW = !!(data && data.isBW);
+            const dim = (data && data.dim !== undefined) ? data.dim : 32;
 
+            document.documentElement.style.setProperty("--my-bubble", bubble);
+            document.documentElement.style.setProperty("--accent", accent);
+            document.documentElement.style.setProperty("--wallpaper-dim", `rgba(0, 0, 0, ${dim / 100})`);
+
+            const wpEl = document.getElementById("chatWallpaper");
+            wpEl.style.backgroundImage = wpType === "image" ? `url(${wpVal})` : (presetWallpapers[wpVal] || presetWallpapers.moon);
+            document.getElementById("bwToggle").checked = isBW;
+            wpEl.classList.toggle("bw", isBW);
+            document.getElementById("dimSlider").value = dim;
+            document.getElementById("dimValueText").textContent = dim + "%";
+            document.querySelectorAll(".color-swatch").forEach(el => el.classList.toggle("active", el.getAttribute("onclick").includes(bubble)));
+            updateScopeUI();
+        }
+        themeRef.on("value", snap => { sharedThemeCache = snap.val(); if (themeScope === "both") applyThemeData(sharedThemeCache); });
+        function setBubbleColor(color, accent) { saveThemeChange({ bubble: color, accent: accent }); }
+        function setPresetWallpaper(name) { saveThemeChange({ wpType: "preset", wpVal: name }); }
+        function toggleBWWallpaper() { saveThemeChange({ isBW: document.getElementById("bwToggle").checked }); }
+        function previewDim(val) { document.documentElement.style.setProperty("--wallpaper-dim", `rgba(0, 0, 0, ${val / 100})`); document.getElementById("dimValueText").textContent = val + "%"; }
+        function saveDim(val) { saveThemeChange({ dim: Number(val) }); }
+        function resetTheme() {
+            const defaults = { bubble: "#721c30", accent: "#c83e5b", wpType: "preset", wpVal: "moon", isBW: false, dim: 32 };
+            if (themeScope === "both") themeRef.set(defaults);
+            else { localStorage.removeItem("moon_local_theme"); applyActiveTheme(); }
+        }
+        document.getElementById("wallpaperFileInput").addEventListener("change", e => {
+            const file = e.target.files[0]; if (!file) return;
+            const st = document.getElementById("uploadStatus"); st.classList.remove("hidden"); st.textContent = "Updating wallpaper...";
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    let w = img.width, h = img.height, maxDim = 900;
+                    if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; } else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+                    if (themeScope === "both") themeRef.update({ wpType: "image", wpVal: dataUrl }).then(() => { st.classList.add("hidden"); e.target.value = ""; });
+                    else { try { saveThemeChange({ wpType: "image", wpVal: dataUrl }); } catch { alert("Image too large."); } st.classList.add("hidden"); e.target.value = ""; }
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+        updateScopeUI();
+
+        // 3. SECURITY LOCK (Name + Special Date + Separate Password)
+        const allowedNames = ["rosemary", "rose", "alfy n s", "alfy", "ammu"];
+        const secretDate = "2026-09-08";
+        const userPasswords = { alfy: "alfy0908", rose: "rose0908" };
+        let currentUser = "", userRole = "", peerRole = "";
+
+        function verifyName() {
+            const raw = document.getElementById("nameInput").value.trim(), lower = raw.toLowerCase();
+            if (allowedNames.includes(lower)) {
+                currentUser = raw;
+                if (lower.includes("alfy")) { userRole = "alfy"; peerRole = "rose"; }
+                else { userRole = "rose"; peerRole = "alfy"; }
+                document.getElementById("step1").classList.add("hidden");
+                document.getElementById("step2").classList.remove("hidden");
+            } else document.getElementById("error1").textContent = "Access Denied!";
+        }
         function verifyDate() {
-            const val = document.getElementById("dateInput").value;
-            if (val === secretDate) {
+            if (document.getElementById("dateInput").value === secretDate) {
                 document.getElementById("step2").classList.add("hidden");
                 document.getElementById("step3").classList.remove("hidden");
                 document.getElementById("passPrompt").textContent = `Enter password for ${userRole === "alfy" ? "Alfy" : "Rosemary"}`;
                 document.getElementById("passInput").focus();
-            } else {
-                document.getElementById("error2").textContent = "Wrong date!";
-            }
+            } else document.getElementById("error2").textContent = "Wrong date!";
         }
-
         function verifyPassword() {
-            const enteredPass = document.getElementById("passInput").value;
-            if (enteredPass === userPasswords[userRole]) {
-                document.getElementById("error3").textContent = "";
+            if (document.getElementById("passInput").value === userPasswords[userRole]) {
                 document.getElementById("step3").classList.add("hidden");
                 document.getElementById("chatApp").classList.remove("hidden");
                 initChat();
-            } else {
-                document.getElementById("error3").textContent = "Wrong password!";
-            }
+            } else document.getElementById("error3").textContent = "Wrong password!";
         }
-
         document.getElementById("nameInput").addEventListener("keypress", e => { if (e.key === "Enter") verifyName(); });
         document.getElementById("passInput").addEventListener("keypress", e => { if (e.key === "Enter") verifyPassword(); });
 
-        // ==========================================
-        // 3. ONLINE / TYPING STATUS
-        // ==========================================
+        // 4. ATTACH MENU & MODALS
+        function toggleAttachMenu() { document.getElementById("emojiPanel").classList.add("hidden"); document.getElementById("attachMenu").classList.toggle("hidden"); }
+        function closeAttachMenu() { document.getElementById("attachMenu").classList.add("hidden"); }
+        function triggerInput(id) { closeAttachMenu(); document.getElementById(id).click(); }
+        function openModal(id) { closeAttachMenu(); document.getElementById(id).classList.remove("hidden"); }
+        function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+        // 5. PROFILE & DP VIEWER
+        let profilesCache = {
+            alfy: { name: "Alfy", about: "", username: "", phone: "", links: "", dp: "" },
+            rose: { name: "Rosemary 💕", about: "", username: "", phone: "", links: "", dp: "" }
+        };
+        let viewingRole = "alfy";
+        profilesRef.on("value", snap => {
+            const val = snap.val() || {};
+            if (val.alfy) profilesCache.alfy = { ...profilesCache.alfy, ...val.alfy };
+            if (val.rose) profilesCache.rose = { ...profilesCache.rose, ...val.rose };
+            updateHeaderFromProfile();
+            if (!document.getElementById("profileScreen").classList.contains("hidden")) renderProfileScreen(viewingRole);
+        });
+        function updateHeaderFromProfile() {
+            if (!peerRole) return;
+            const p = profilesCache[peerRole];
+            document.getElementById("peerName").textContent = p.name || (peerRole === "alfy" ? "Alfy" : "Rosemary 💕");
+            const av = document.getElementById("peerAvatar");
+            av.innerHTML = p.dp ? `<img src="${p.dp}" style="width:100%;height:100%;object-fit:cover;">` : (p.name || (peerRole === "alfy" ? "A" : "R"))[0].toUpperCase();
+        }
+        function openProfile(role) { viewingRole = role || userRole; renderProfileScreen(viewingRole); document.getElementById("profileScreen").classList.remove("hidden"); }
+        function closeProfile() { document.getElementById("profileScreen").classList.add("hidden"); }
+        function renderProfileScreen(role) {
+            const p = profilesCache[role] || {}, isMe = role === userRole;
+            document.getElementById("profTitle").textContent = isMe ? "Profile" : (p.name || "Profile");
+            document.getElementById("profCamBtn").classList.toggle("hidden", !isMe);
+            document.getElementById("dpEditBtn").classList.toggle("hidden", !isMe);
+            const imgEl = document.getElementById("profDpImg"), letEl = document.getElementById("profDpLetter");
+            if (p.dp) { imgEl.src = p.dp; imgEl.classList.remove("hidden"); letEl.classList.add("hidden"); }
+            else { imgEl.classList.add("hidden"); letEl.classList.remove("hidden"); letEl.textContent = (p.name || (role === "alfy" ? "A" : "R"))[0].toUpperCase(); }
+            document.getElementById("profNameVal").textContent = p.name || (role === "alfy" ? "Alfy" : "Rosemary");
+            const setF = (id, val, ph) => { const el = document.getElementById(id); el.textContent = val || ph; el.classList.toggle("green", !val && isMe); };
+            setF("profAboutVal", p.about, isMe ? "Set About" : "—");
+            setF("profUsernameVal", p.username, isMe ? "Reserve username" : "—");
+            document.getElementById("profPhoneVal").textContent = p.phone || (isMe ? "Add phone" : "—");
+            setF("profLinksVal", p.links, isMe ? "Add links" : "—");
+        }
+        function editProfileField(field, label) {
+            if (viewingRole !== userRole) return;
+            const next = prompt(`Enter ${label}:`, profilesCache[userRole][field] || "");
+            if (next !== null) profilesRef.child(userRole).update({ [field]: next.trim() });
+        }
+        function triggerProfilePhoto() { if (viewingRole === userRole) document.getElementById("profilePhotoInput").click(); }
+        document.getElementById("profilePhotoInput").addEventListener("change", e => {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    let w = img.width, h = img.height, maxDim = 600;
+                    if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; } else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+                    profilesRef.child(userRole).update({ dp: dataUrl });
+                    document.getElementById("dpViewerImg").src = dataUrl;
+                    e.target.value = "";
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+        function openDpViewer() {
+            const p = profilesCache[viewingRole] || {};
+            if (!p.dp) { if (viewingRole === userRole) triggerProfilePhoto(); return; }
+            document.getElementById("dpViewerImg").src = p.dp;
+            document.getElementById("dpViewer").classList.remove("hidden");
+        }
+        function closeDpViewer() { document.getElementById("dpViewer").classList.add("hidden"); }
+        function shareDp() {
+            const p = profilesCache[viewingRole] || {}; if (!p.dp) return;
+            const a = document.createElement("a"); a.href = p.dp; a.download = `${viewingRole}-dp.jpg`; a.click();
+        }
+
+        // 6. ONLINE / TYPING STATUS
         let typingTimer;
         const msgInput = document.getElementById("msgInput");
         const actionBtn = document.getElementById("actionBtn");
-
         function initChat() {
+            updateHeaderFromProfile();
             const myStatusRef = statusRef.child(userRole);
             myStatusRef.set({ state: "online", lastSeen: firebase.database.ServerValue.TIMESTAMP });
             myStatusRef.onDisconnect().set({ state: "offline", lastSeen: firebase.database.ServerValue.TIMESTAMP });
-
             statusRef.child(peerRole).on("value", snap => {
-                const data = snap.val();
-                const el = document.getElementById("peerStatus");
+                const data = snap.val(), el = document.getElementById("peerStatus");
                 if (!data) { el.textContent = "offline"; el.className = ""; return; }
-                if (data.state === "typing") {
-                    el.textContent = "typing...";
-                    el.className = "status-typing";
-                } else if (data.state === "online") {
-                    el.textContent = "online";
-                    el.className = "";
-                } else {
-                    const d = new Date(data.lastSeen);
-                    el.textContent = "last seen " + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                    el.className = "";
-                }
+                if (data.state === "typing") { el.textContent = "typing..."; el.className = "status-typing"; }
+                else if (data.state === "online") { el.textContent = "online"; el.className = ""; }
+                else { el.textContent = "last seen " + new Date(data.lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); el.className = ""; }
             });
-
             msgInput.addEventListener("input", () => {
                 actionBtn.textContent = msgInput.value.trim() ? "➤" : "🎤";
                 myStatusRef.update({ state: "typing" });
@@ -560,168 +770,289 @@
                 typingTimer = setTimeout(() => myStatusRef.update({ state: "online" }), 1500);
             });
             msgInput.addEventListener("keypress", e => { if (e.key === "Enter") sendText(); });
-
             loadMessages();
         }
 
-        // ==========================================
-        // 4. SEND TEXT, COMPRESSED PHOTO & VOICE NOTE (Base64 in RTDB)
-        // ==========================================
+        // 7. SEND MESSAGES (Text, Gallery, Camera, Location, Contact, Document, Poll, Voice)
         let replyData = null;
-
-        function handleActionBtn() {
-            if (msgInput.value.trim() && !isRecording) {
-                sendText();
-            } else {
-                toggleVoiceRecord();
-            }
-        }
-
-        function sendText() {
-            const text = msgInput.value.trim();
-            if (!text) return;
-
-            const payload = {
-                senderRole: userRole,
-                senderName: currentUser,
-                type: "text",
-                text: text,
-                timestamp: Date.now(),
-                read: false
-            };
+        function pushMessage(payload) {
+            payload.senderRole = userRole; payload.senderName = currentUser;
+            payload.timestamp = Date.now(); payload.read = false;
             if (replyData) payload.replyTo = replyData;
-
-            messagesRef.push(payload);
-            msgInput.value = "";
-            actionBtn.textContent = "🎤";
             cancelReply();
+            return messagesRef.push(payload);
+        }
+        function handleActionBtn() { if (msgInput.value.trim() && !isRecording) sendText(); else toggleVoiceRecord(); }
+        function sendText() {
+            const text = msgInput.value.trim(); if (!text) return;
+            pushMessage({ type: "text", text });
+            msgInput.value = ""; actionBtn.textContent = "🎤";
             statusRef.child(userRole).update({ state: "online" });
         }
-
-        // Photo Upload (Compressed to JPEG Base64 so it saves fast in free RTDB)
-        document.getElementById("mediaInput").addEventListener("change", e => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const st = document.getElementById("uploadStatus");
-            st.classList.remove("hidden"); st.textContent = "Compressing & sending photo...";
-
+        function handleImageSelect(e) {
+            const file = e.target.files[0]; if (!file) return;
+            const st = document.getElementById("uploadStatus"); st.classList.remove("hidden"); st.textContent = "Compressing & sending photo...";
             const reader = new FileReader();
             reader.onload = ev => {
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.createElement("canvas");
-                    const maxDim = 900;
-                    let w = img.width, h = img.height;
-                    if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; }
-                    else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+                    let w = img.width, h = img.height, maxDim = 900;
+                    if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; } else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
                     canvas.width = w; canvas.height = h;
                     canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                    const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
-
-                    const payload = {
-                        senderRole: userRole,
-                        senderName: currentUser,
-                        type: "image",
-                        url: dataUrl,
-                        timestamp: Date.now(),
-                        read: false
-                    };
-                    if (replyData) payload.replyTo = replyData;
-                    messagesRef.push(payload).then(() => {
-                        st.classList.add("hidden");
-                        cancelReply();
-                        e.target.value = "";
-                    }).catch(err => { st.textContent = "Failed: " + err.message; });
+                    pushMessage({ type: "image", url: canvas.toDataURL("image/jpeg", 0.65) })
+                        .then(() => { st.classList.add("hidden"); e.target.value = ""; })
+                        .catch(err => st.textContent = "Failed: " + err.message);
                 };
                 img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
+        }
+        document.getElementById("galleryInput").addEventListener("change", handleImageSelect);
+        document.getElementById("cameraInput").addEventListener("change", handleImageSelect);
+        document.getElementById("docInput").addEventListener("change", e => {
+            const file = e.target.files[0]; if (!file) return;
+            if (file.size > 1.2 * 1024 * 1024) { alert("Max 1.2 MB for free storage."); e.target.value = ""; return; }
+            const st = document.getElementById("uploadStatus"); st.classList.remove("hidden"); st.textContent = "Sending document...";
+            const reader = new FileReader();
+            reader.onload = ev => {
+                pushMessage({ type: "document", fileName: file.name, fileSize: (file.size / 1024).toFixed(1) + " KB", url: ev.target.result })
+                    .then(() => { st.classList.add("hidden"); e.target.value = ""; })
+                    .catch(err => st.textContent = "Failed: " + err.message);
+            };
+            reader.readAsDataURL(file);
         });
-
-        // Voice Note Recording (Base64 stored directly in RTDB)
+        function sendLocation() {
+            closeAttachMenu(); if (!navigator.geolocation) { alert("Location not supported."); return; }
+            const st = document.getElementById("uploadStatus"); st.classList.remove("hidden"); st.textContent = "Getting location...";
+            navigator.geolocation.getCurrentPosition(
+                pos => pushMessage({ type: "location", lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) }).then(() => st.classList.add("hidden")),
+                () => { st.classList.add("hidden"); alert("Location access denied!"); },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        }
+        function sendContact() {
+            const name = document.getElementById("contactName").value.trim(), phone = document.getElementById("contactPhone").value.trim();
+            if (!name || !phone) { alert("Enter both name and phone!"); return; }
+            pushMessage({ type: "contact", name, phone });
+            document.getElementById("contactName").value = ""; document.getElementById("contactPhone").value = "";
+            closeModal("contactModal");
+        }
+        function sendPoll() {
+            const q = document.getElementById("pollQuestion").value.trim(), o1 = document.getElementById("pollOpt1").value.trim(), o2 = document.getElementById("pollOpt2").value.trim(), o3 = document.getElementById("pollOpt3").value.trim();
+            if (!q || !o1 || !o2) { alert("Enter a question and at least 2 options!"); return; }
+            const options = [{ text: o1 }, { text: o2 }]; if (o3) options.push({ text: o3 });
+            pushMessage({ type: "poll", question: q, options, votes: {} });
+            document.getElementById("pollQuestion").value = ""; document.getElementById("pollOpt1").value = ""; document.getElementById("pollOpt2").value = ""; document.getElementById("pollOpt3").value = "";
+            closeModal("pollModal");
+        }
+        function votePoll(msgId, optIndex, e) { e.stopPropagation(); messagesRef.child(`${msgId}/votes/${userRole}`).set(optIndex); }
         let mediaRecorder, audioChunks = [], isRecording = false;
         async function toggleVoiceRecord() {
             if (!isRecording) {
                 try {
                     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    mediaRecorder = new MediaRecorder(stream);
-                    audioChunks = [];
+                    mediaRecorder = new MediaRecorder(stream); audioChunks = [];
                     mediaRecorder.ondataavailable = ev => audioChunks.push(ev.data);
                     mediaRecorder.onstop = () => {
                         const blob = new Blob(audioChunks, { type: "audio/webm" });
-                        const st = document.getElementById("uploadStatus");
-                        st.classList.remove("hidden"); st.textContent = "Sending voice note...";
+                        const st = document.getElementById("uploadStatus"); st.classList.remove("hidden"); st.textContent = "Sending voice note...";
                         const reader = new FileReader();
-                        reader.onloadend = () => {
-                            messagesRef.push({
-                                senderRole: userRole,
-                                senderName: currentUser,
-                                type: "audio",
-                                url: reader.result,
-                                timestamp: Date.now(),
-                                read: false
-                            }).then(() => st.classList.add("hidden"))
-                              .catch(err => st.textContent = "Voice failed: " + err.message);
-                        };
-                        reader.readAsDataURL(blob);
-                        stream.getTracks().forEach(t => t.stop());
+                        reader.onloadend = () => pushMessage({ type: "audio", url: reader.result }).then(() => st.classList.add("hidden"));
+                        reader.readAsDataURL(blob); stream.getTracks().forEach(t => t.stop());
                     };
-                    mediaRecorder.start();
-                    isRecording = true;
-                    actionBtn.classList.add("recording");
-                    actionBtn.textContent = "⏹";
+                    mediaRecorder.start(); isRecording = true; actionBtn.classList.add("recording"); actionBtn.textContent = "⏹";
                 } catch { alert("Mic access denied!"); }
-            } else {
-                mediaRecorder.stop();
-                isRecording = false;
-                actionBtn.classList.remove("recording");
-                actionBtn.textContent = "🎤";
-            }
+            } else { mediaRecorder.stop(); isRecording = false; actionBtn.classList.remove("recording"); actionBtn.textContent = "🎤"; }
         }
 
-        // ==========================================
-        // 5. LOAD MESSAGES, READ RECEIPTS, REPLY & DELETE
-        // ==========================================
-        let selectedMsg = null;
+        // 8. EMOJI PICKER (Apple / WhatsApp Style)
+        const emojiData = {
+            smileys: ["😀","😁","😂","🤣","😃","😄","😅","😆","😉","😊","😋","😎","😍","😘","🥰","😗","😙","🥲","😚","🙂","🤗","🤩","🤔","🫡","🤨","😐","😑","😶","🫠","🙄","😏","😣","😥","😮","🤐","😯","😪","😫","🥱","😴","😌","😛","😜","😝","🤤","😒","😓","😔","😕","🫤","🙃","🤑","😲","☹️","🙁","😖","😞","😟","😤","😢","😭","😦","😧","😨","😩","🤯","😬","😮‍💨","😰","😱","🥵","🥶","😳","🤪","😵","🥴","😠","😡","🤬","😷","🤒","🤕","🤢","🤮","🤧","😇","🥳","🥸","🥺","🥹","🫣","🤭","🤫","🤥","🤡"],
+            love: ["❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❤️‍🔥","❤️‍🩹","❣️","💕","💞","💓","💗","💖","💘","💝","💟","🫶","💌","💋","🌹","🥀","🫂","💑","👩‍❤️‍👨","😘","🥰","😍","🥹","🥺"],
+            gestures: ["👍","👎","👌","🤌","🤏","✌️","🤞","🫰","🤟","🤘","🤙","👈","👉","👆","🖕","👇","☝️","🫵","👏","🙌","🫶","👐","🤲","🤝","🙏","✍️","💅","🤳","💪","👀","👁️","🧠","🫀","🚶‍♂️","🤦‍♂️","🤦‍♀️","🤷‍♂️"],
+            nature: ["🌕","🌖","🌗","🌘","🌑","🌒","🌓","🌔","🌙","🌚","🌛","🌜","☀️","⭐","🌟","✨","💫","☄️","🔥","💧","🌊","🌧️","⛈️","🌈","🌸","🌺","🌻","🌼","🌷","🌹","🥥","🌴","🦋","🕊️","🐶","🐱"],
+            symbols: ["💯","💥","💢","💦","💨","🕳️","💤","🎵","🎶","🔔","✅","❌","❗","❓","⚠️","♾️","🔴","🟢","🟣","⚫","⚪","🚩","🎉","🎊","🎁","🎈","🏆","⚽","🚗","💡","🔒","🔓","📱","📸"]
+        };
+        let currentEmojiCat = "recent";
+        function getRecentEmojis() {
+            try { const s = JSON.parse(localStorage.getItem("moon_recent_emojis") || "null"); return (s && s.length) ? s : ["🥲","🥹","😄","🫠","🙃","🫣","😂","🥰","💕","😘","😌","🙂","🫂","🥥","💋","🌕","🧐","😭","👀","😒","🫴"]; }
+            catch { return ["🥲","🥹","😄","🫠","🙃","🫣","😂","🥰","💕","😘","😌","🙂","🫂","🥥","💋","🌕"]; }
+        }
+        function saveRecentEmoji(em) {
+            let rec = getRecentEmojis().filter(x => x !== em); rec.unshift(em);
+            if (rec.length > 28) rec = rec.slice(0, 28);
+            localStorage.setItem("moon_recent_emojis", JSON.stringify(rec));
+        }
+        function getAppleEmojiUrl(em) {
+            const cp = Array.from(em).map(c => c.codePointAt(0).toString(16)).filter(c => c !== "fe0f").join("-");
+            return `https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/${cp}.png`;
+        }
+        function renderEmojiGrid() {
+            const grid = document.getElementById("emojiGrid");
+            const q = document.getElementById("emojiSearch").value.trim();
+            const list = q ? Object.values(emojiData).flat() : (currentEmojiCat === "recent" ? getRecentEmojis() : (emojiData[currentEmojiCat] || []));
+            grid.innerHTML = "";
+            list.forEach(em => {
+                const div = document.createElement("div"); div.className = "emoji-item";
+                div.innerHTML = `<img src="${getAppleEmojiUrl(em)}" alt="${em}" onerror="this.replaceWith('${em}')">`;
+                div.onclick = () => { msgInput.value += em; actionBtn.textContent = "➤"; saveRecentEmoji(em); msgInput.focus(); };
+                grid.appendChild(div);
+            });
+        }
+        function switchEmojiCat(cat, btn) {
+            currentEmojiCat = cat;
+            document.querySelectorAll(".emoji-cat-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active"); renderEmojiGrid();
+        }
+        function toggleEmojiPanel() {
+            closeAttachMenu();
+            const panel = document.getElementById("emojiPanel");
+            panel.classList.toggle("hidden");
+            if (!panel.classList.contains("hidden")) renderEmojiGrid();
+        }
+        function emojiBackspace() {
+            const arr = Array.from(msgInput.value); arr.pop();
+            msgInput.value = arr.join(""); actionBtn.textContent = msgInput.value.trim() ? "➤" : "🎤";
+        }
+        function escapeHtml(str) { return String(str).replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+        function formatWhatsAppText(text) {
+            return escapeHtml(text).replace(/(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu, m =>
+                `<img class="wa-emoji" src="${getAppleEmojiUrl(m)}" alt="${m}" onerror="this.replaceWith('${m}')">`
+            );
+        }
 
+        // 9. PINNED, REACTIONS, STAR, FORWARD, INFO, SHARE, SECURITY CODE
+        let selectedMsg = null, currentPinned = null;
+        pinnedRef.on("value", snap => {
+            currentPinned = snap.val();
+            const banner = document.getElementById("pinnedBanner");
+            if (currentPinned && currentPinned.id) {
+                document.getElementById("pinnedText").textContent = "📌 " + (currentPinned.preview || "Pinned message");
+                banner.classList.remove("hidden");
+            } else banner.classList.add("hidden");
+        });
+        function toggleActionDropdown() { document.getElementById("actionDropdown").classList.toggle("hidden"); }
+        function reactToMsg(emoji) {
+            if (!selectedMsg) return;
+            const cur = (selectedMsg.msg.reactions || {})[userRole];
+            if (cur === emoji) messagesRef.child(`${selectedMsg.id}/reactions/${userRole}`).remove();
+            else messagesRef.child(`${selectedMsg.id}/reactions/${userRole}`).set(emoji);
+            clearSelection();
+        }
+        function customReact() { const em = prompt("Enter any emoji reaction:"); if (em && em.trim()) reactToMsg(em.trim()); }
+        function toggleStarMsg() { if (!selectedMsg) return; messagesRef.child(selectedMsg.id).update({ starred: !selectedMsg.msg.starred }); clearSelection(); }
+        function forwardSelectedMsg() {
+            if (!selectedMsg) return;
+            const copy = { ...selectedMsg.msg, forwarded: true };
+            delete copy.reactions; delete copy.starred; delete copy.replyTo;
+            pushMessage(copy); clearSelection();
+        }
+        function togglePinMsg() {
+            if (!selectedMsg) return;
+            if (currentPinned && currentPinned.id === selectedMsg.id) pinnedRef.remove();
+            else pinnedRef.set({ id: selectedMsg.id, preview: selectedMsg.msg.type === "text" ? selectedMsg.msg.text.slice(0, 42) : `[${selectedMsg.msg.type}]` });
+            clearSelection();
+        }
+        function unpinMsg() { pinnedRef.remove(); }
+        function scrollToPinned() { if (currentPinned) { const el = document.getElementById("msg-" + currentPinned.id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); } }
+        function showMsgInfo() {
+            if (!selectedMsg) return;
+            const m = selectedMsg.msg;
+            alert(`Message Info\n\nFrom: ${m.senderRole === "alfy" ? "Alfy" : "Rosemary"}\nSent: ${new Date(m.timestamp).toLocaleString()}\nStatus: ${m.read ? "Read ✓✓" : "Delivered ✓"}\nStarred: ${m.starred ? "Yes ⭐" : "No"}`);
+            clearSelection();
+        }
+        function shareSelectedMsg() {
+            if (!selectedMsg) return;
+            const text = selectedMsg.msg.type === "text" ? selectedMsg.msg.text : (selectedMsg.msg.url || "");
+            if (navigator.share) navigator.share({ text }).catch(() => {});
+            else if (navigator.clipboard) { navigator.clipboard.writeText(text); alert("Copied!"); }
+            clearSelection();
+        }
+        function verifySecurityCode() {
+            alert("🔒 Security Code Verified\n\nAlfy & Rosemary (2 Moon)\nPrivate Space ID: 2026-09-08-MOON\nOnly 2 authorized accounts.");
+            clearSelection();
+        }
+
+        // 10. SWIPE TO REPLY
+        function attachSwipeReply(row, id, msg) {
+            let startX = 0, startY = 0, currentX = 0, isSwiping = false;
+            const icon = document.createElement("div"); icon.className = "swipe-reply-icon"; icon.textContent = "↩";
+            row.appendChild(icon);
+            row.addEventListener("touchstart", e => {
+                if (e.touches.length !== 1) return;
+                startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+                currentX = 0; isSwiping = false; row.style.transition = "none";
+            }, { passive: true });
+            row.addEventListener("touchmove", e => {
+                const dx = e.touches[0].clientX - startX, dy = Math.abs(e.touches[0].clientY - startY);
+                if (!isSwiping && dy > 12) return;
+                if (dx > 8 && dx < 95) {
+                    isSwiping = true; currentX = dx;
+                    row.style.transform = `translateX(${dx * 0.72}px)`;
+                    row.classList.toggle("swiping", dx > 48);
+                }
+            }, { passive: true });
+            row.addEventListener("touchend", () => {
+                row.style.transition = "transform 0.18s ease";
+                row.style.transform = "translateX(0px)";
+                row.classList.remove("swiping");
+                if (isSwiping && currentX > 52) {
+                    if (navigator.vibrate) navigator.vibrate(18);
+                    selectedMsg = { id, msg }; startReply();
+                }
+                currentX = 0; isSwiping = false;
+            });
+        }
+
+        // 11. LOAD MESSAGES
         function loadMessages() {
             const container = document.getElementById("messagesContainer");
             messagesRef.on("value", snap => {
                 container.innerHTML = "";
                 snap.forEach(child => {
-                    const id = child.key;
-                    const msg = child.val();
-                    const isMe = msg.senderRole === userRole;
+                    const id = child.key, msg = child.val(), isMe = msg.senderRole === userRole;
+                    if (!isMe && !msg.read) messagesRef.child(id).update({ read: true });
 
-                    if (!isMe && !msg.read) {
-                        messagesRef.child(id).update({ read: true });
-                    }
-
+                    const reacts = msg.reactions ? Object.values(msg.reactions) : [];
                     const row = document.createElement("div");
-                    row.className = "msg-row " + (isMe ? "me" : "other");
+                    row.id = "msg-" + id;
+                    row.className = "msg-row " + (isMe ? "me" : "other") + (reacts.length ? " has-reaction" : "");
 
                     const bubble = document.createElement("div");
                     bubble.className = "msg " + (isMe ? "me" : "other");
                     bubble.onclick = () => selectMessage(id, msg);
 
                     let html = "";
-                    if (msg.replyTo) {
-                        html += `<div class="reply-preview"><strong>${msg.replyTo.sender}</strong>${msg.replyTo.text}</div>`;
-                    }
-                    if (msg.type === "text") {
-                        html += `<span>${msg.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`;
-                    } else if (msg.type === "image") {
-                        html += `<img src="${msg.url}" onclick="event.stopPropagation(); const w=window.open(); w.document.write('<img src=\\'${msg.url}\\' style=\\'max-width:100%\\'>');">`;
-                    } else if (msg.type === "audio") {
-                        html += `<audio src="${msg.url}" controls onclick="event.stopPropagation()"></audio>`;
+                    if (msg.forwarded) html += `<div class="fwd-label">↪ Forwarded</div>`;
+                    if (msg.replyTo) html += `<div class="reply-preview"><strong>${escapeHtml(msg.replyTo.sender)}</strong>${escapeHtml(msg.replyTo.text)}</div>`;
+
+                    if (msg.type === "text") html += `<span>${formatWhatsAppText(msg.text)}</span>`;
+                    else if (msg.type === "image") html += `<img src="${msg.url}" onclick="event.stopPropagation(); const w=window.open(); w.document.write('<img src=\\'${msg.url}\\' style=\\'max-width:100%\\'>');">`;
+                    else if (msg.type === "audio") html += `<audio src="${msg.url}" controls onclick="event.stopPropagation()"></audio>`;
+                    else if (msg.type === "location") html += `<div class="special-card" onclick="event.stopPropagation()"><div>📍 <strong>Shared Location</strong></div><div style="font-size:12px;color:#d4d4d8;margin-top:2px;">${msg.lat}, ${msg.lng}</div><a href="https://www.google.com/maps?q=${msg.lat},${msg.lng}" target="_blank">Open in Google Maps ↗</a></div>`;
+                    else if (msg.type === "contact") html += `<div class="special-card" onclick="event.stopPropagation()"><div>👤 <strong>${escapeHtml(msg.name)}</strong></div><div style="font-size:13px;color:#e4e4e7;margin-top:2px;">${escapeHtml(msg.phone)}</div><a href="tel:${escapeHtml(msg.phone)}">📞 Call Contact</a></div>`;
+                    else if (msg.type === "document") html += `<div class="special-card" onclick="event.stopPropagation()"><div>📄 <strong>${escapeHtml(msg.fileName)}</strong></div><div style="font-size:11.5px;color:#d4d4d8;margin-top:2px;">${escapeHtml(msg.fileSize || '')}</div><a href="${msg.url}" download="${escapeHtml(msg.fileName)}">⬇ Download File</a></div>`;
+                    else if (msg.type === "poll") {
+                        const votes = msg.votes || {};
+                        html += `<div class="special-card" onclick="event.stopPropagation()"><div style="font-weight:700;margin-bottom:4px;">📊 ${escapeHtml(msg.question)}</div>`;
+                        (msg.options || []).forEach((opt, idx) => {
+                            let c = (votes.alfy === idx ? 1 : 0) + (votes.rose === idx ? 1 : 0);
+                            html += `<div class="poll-option ${votes[userRole] === idx ? 'voted' : ''}" onclick="votePoll('${id}', ${idx}, event)"><span>${escapeHtml(opt.text)}</span><strong>${c}</strong></div>`;
+                        });
+                        html += `</div>`;
                     }
 
                     const time = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    const starIcon = msg.starred ? "⭐ " : "";
                     const tickHTML = isMe ? `<span class="ticks ${msg.read ? 'read' : ''}">✓✓</span>` : "";
-                    html += `<span class="msg-meta">${time} ${tickHTML}</span>`;
+                    html += `<span class="msg-meta">${starIcon}${time} ${tickHTML}</span>`;
+                    if (reacts.length) html += `<div class="msg-reactions">${reacts.join("")}</div>`;
 
                     bubble.innerHTML = html;
                     row.appendChild(bubble);
+                    attachSwipeReply(row, id, msg);
                     container.appendChild(row);
                 });
                 container.scrollTop = container.scrollHeight;
@@ -731,35 +1062,29 @@
         function selectMessage(id, msg) {
             selectedMsg = { id, msg };
             document.getElementById("msgActionBar").classList.remove("hidden");
+            document.getElementById("reactionBar").classList.remove("hidden");
+            document.getElementById("actionDropdown").classList.add("hidden");
             document.getElementById("deleteMsgBtn").style.display = msg.senderRole === userRole ? "inline" : "none";
+            document.getElementById("starMsgBtn").textContent = msg.starred ? "⭐" : "☆";
+            document.getElementById("pinMsgBtn").textContent = (currentPinned && currentPinned.id === id) ? "Unpin" : "Pin";
         }
         function clearSelection() {
             selectedMsg = null;
             document.getElementById("msgActionBar").classList.add("hidden");
+            document.getElementById("reactionBar").classList.add("hidden");
+            document.getElementById("actionDropdown").classList.add("hidden");
         }
         function startReply() {
             if (!selectedMsg) return;
             const m = selectedMsg.msg;
-            replyData = {
-                sender: m.senderRole === "alfy" ? "Alfy" : "Rosemary",
-                text: m.type === "text" ? m.text : `[${m.type}]`
-            };
+            replyData = { sender: m.senderRole === "alfy" ? "Alfy" : "Rosemary", text: m.type === "text" ? m.text : `[${m.type}]` };
             document.getElementById("replySender").textContent = replyData.sender;
             document.getElementById("replyText").textContent = replyData.text;
             document.getElementById("replyBanner").classList.remove("hidden");
-            clearSelection();
-            msgInput.focus();
+            clearSelection(); msgInput.focus();
         }
-        function cancelReply() {
-            replyData = null;
-            document.getElementById("replyBanner").classList.add("hidden");
-        }
-        function deleteSelectedMsg() {
-            if (selectedMsg && selectedMsg.msg.senderRole === userRole) {
-                messagesRef.child(selectedMsg.id).remove();
-            }
-            clearSelection();
-        }
+        function cancelReply() { replyData = null; document.getElementById("replyBanner").classList.add("hidden"); }
+        function deleteSelectedMsg() { if (selectedMsg && selectedMsg.msg.senderRole === userRole) messagesRef.child(selectedMsg.id).remove(); clearSelection(); }
     </script>
 </body>
 </html>
