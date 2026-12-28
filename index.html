@@ -197,6 +197,11 @@
         .msg-row.other { justify-content: flex-start; }
         .msg-row.has-reaction { margin-bottom: 12px; }
         .msg-row.selected .msg { outline: 2px solid rgba(255,255,255,0.55); }
+        .swipe-info-icon {
+            position: absolute; right: -28px; top: 50%; transform: translateY(-50%);
+            font-size: 15px; color: #e4e4e7; opacity: 0; transition: opacity 0.15s; pointer-events: none;
+        }
+        .msg-row.swiping-left .swipe-info-icon { opacity: 1; }
 
         .msg {
             max-width: 80%; padding: 7px 11px 6px 11px;
@@ -259,6 +264,16 @@
         .msg.other .voice-bar { background: rgba(255, 255, 255, 0.25); }
         .msg.other .voice-bar.active { background: var(--accent); }
         .voice-dur { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+
+        /* Voice Note Hands-Free Lock Indicator */
+        #voiceLockBar {
+            position: absolute; right: 8px; bottom: 66px;
+            background: rgba(24, 27, 32, 0.96); border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 24px; padding: 8px 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            z-index: 30; font-size: 12px; color: #e4e4e7; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+        }
+        #voiceLockBar.locked { background: #22c55e; color: #052e16; font-weight: 700; }
 
         /* Scroll-to-Bottom Button */
         #scrollDownBtn {
@@ -409,11 +424,11 @@
         .profile-dp-wrap { display: flex; justify-content: center; padding: 28px 0 20px 0; }
         .profile-dp-box { position: relative; width: 156px; height: 156px; border-radius: 50%; background: linear-gradient(135deg,#be123c,#4c0519); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 700; cursor: pointer; }
         .profile-dp-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-        .profile-cam-btn { position: absolute; right: 2px; bottom: 2px; width: 44px; height: 44px; border-radius: 50%; background: #22c55e; color: #052e16; border: 3px solid #0e1014; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
+        .profile-cam-btn { position: absolute; right: 2px; bottom: 2px; width: 44px; height: 44px; border-radius: 50%; background: #22c55e; color: #052e16; border: 3px solid #0e1014; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; z-index: 10; }
         .profile-row { display: flex; gap: 18px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); cursor: pointer; }
         .profile-row-label { font-size: 12.5px; color: #9ca3af; }
         .profile-row-val { font-size: 15px; color: #f4f4f5; margin-top: 2px; }
-        #dpViewerImg { max-width: 100%; max-height: 80dvh; object-fit: contain; transition: transform 0.2s ease; cursor: zoom-in; }
+        #dpViewerImg { max-width: 100%; max-height: 80dvh; object-fit: contain; transition: transform 0.2s ease; cursor: zoom-in; touch-action: none; }
         #dpViewerImg.zoomed { transform: scale(2.1); cursor: zoom-out; }
         #uploadStatus { position: relative; z-index: 16; text-align: center; font-size: 12px; color: #fda4af; background: rgba(18,20,24,0.92); padding: 4px; }
 
@@ -481,7 +496,7 @@
                 <button class="icon-btn" onclick="clearSelection()" title="Back">
                     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                 </button>
-                <span style="font-size:17px;font-weight:600;">1</span>
+                <span id="selCountText" style="font-size:17px;font-weight:600;">1</span>
             </div>
             <div style="display:flex;align-items:center;gap:2px;">
                 <button class="icon-btn" onclick="startReply()" title="Reply">↩</button>
@@ -565,21 +580,27 @@
 
         <!-- Attachment Popup -->
         <div id="attachMenu" class="hidden">
-            <div class="attach-item" style="position:relative;overflow:hidden;">
+            <label class="attach-item" style="position:relative;overflow:hidden;cursor:pointer;">
                 <div class="attach-icon">🖼️</div><span>Gallery</span>
-                <input type="file" accept="image/*" onchange="handleChatImage(this); closePanels();" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
-            </div>
-            <div class="attach-item" style="position:relative;overflow:hidden;">
+                <input type="file" accept="image/*" onchange="handleChatImage(this); closePanels();" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;z-index:50;cursor:pointer;">
+            </label>
+            <label class="attach-item" style="position:relative;overflow:hidden;cursor:pointer;">
                 <div class="attach-icon">📷</div><span>Camera</span>
-                <input type="file" accept="image/*" capture="environment" onchange="handleChatImage(this); closePanels();" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
-            </div>
+                <input type="file" accept="image/*" capture="environment" onchange="handleChatImage(this); closePanels();" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;z-index:50;cursor:pointer;">
+            </label>
             <div class="attach-item" onclick="sendLocation()"><div class="attach-icon">📍</div><span>Location</span></div>
             <div class="attach-item" onclick="openOverlay('contactModal')"><div class="attach-icon">👤</div><span>Contact</span></div>
-            <div class="attach-item" style="position:relative;overflow:hidden;">
+            <label class="attach-item" style="position:relative;overflow:hidden;cursor:pointer;">
                 <div class="attach-icon">📄</div><span>Document</span>
-                <input type="file" accept=".pdf,.doc,.docx,.txt,.zip,.csv,.png,.jpg,.jpeg" onchange="handleDocUpload(this); closePanels();" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
-            </div>
+                <input type="file" accept=".pdf,.doc,.docx,.txt,.zip,.csv,.png,.jpg,.jpeg" onchange="handleDocUpload(this); closePanels();" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;z-index:50;cursor:pointer;">
+            </label>
             <div class="attach-item" onclick="openOverlay('pollModal')"><div class="attach-icon">📊</div><span>Poll</span></div>
+        </div>
+
+        <!-- Voice Note Hands-Free Lock Indicator -->
+        <div id="voiceLockBar" class="hidden">
+            <span>🔒</span>
+            <span id="voiceLockText">↑ Lock</span>
         </div>
 
         <!-- Composer -->
@@ -593,10 +614,10 @@
                 <button class="icon-btn" onclick="toggleAttachMenu()" title="Attach">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                 </button>
-                <div class="icon-btn" style="position:relative;overflow:hidden;" title="Camera">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    <input type="file" accept="image/*" capture="environment" onchange="handleChatImage(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
-                </div>
+                <label class="icon-btn" style="position:relative;overflow:hidden;cursor:pointer;" title="Camera">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="pointer-events:none;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <input type="file" accept="image/*" capture="environment" onchange="handleChatImage(this)" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;z-index:50;cursor:pointer;">
+                </label>
             </div>
             <button id="actionBtn" class="fab-btn" onclick="handleActionBtn()" title="Voice / Send"></button>
         </div>
@@ -635,10 +656,10 @@
                 <div class="theme-tile" style="background:linear-gradient(160deg,#3b0764,#020617)" onclick="setPresetWallpaper('night')">Midnight</div>
                 <div class="theme-tile" style="background:linear-gradient(160deg,#7c2d12,#0c0a09)" onclick="setPresetWallpaper('sunset')">Sunset</div>
                 <div class="theme-tile" style="background:linear-gradient(160deg,#064e3b,#09090b)" onclick="setPresetWallpaper('forest')">Forest</div>
-                <div class="theme-tile" style="background:#272b33;border:1px solid rgba(255,255,255,0.16);position:relative;overflow:hidden;">
+                <label class="theme-tile" style="background:#272b33;border:1px solid rgba(255,255,255,0.16);position:relative;overflow:hidden;cursor:pointer;">
                     ＋ Photo
-                    <input type="file" accept="image/*" onchange="handleWallpaperUpload(this)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
-                </div>
+                    <input type="file" accept="image/*" onchange="handleWallpaperUpload(this)" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;z-index:50;cursor:pointer;">
+                </label>
             </div>
             <label style="display:flex;justify-content:space-between;font-size:13px;align-items:center;">
                 <span>Black &amp; White</span>
@@ -685,10 +706,10 @@
             <div class="profile-dp-box" onclick="openDpViewer()">
                 <span id="profDpLetter">A</span>
                 <img id="profDpImg" class="hidden" alt="DP">
-                <div id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation();">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    <input type="file" accept="image/*" onchange="handleDPUpload(this)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
-                </div>
+                <label id="profCamBtn" class="profile-cam-btn" onclick="event.stopPropagation();" style="cursor:pointer;overflow:hidden;z-index:10;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <input type="file" accept="image/*" onchange="handleDPUpload(this)" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;z-index:50;cursor:pointer;">
+                </label>
             </div>
         </div>
         <div class="profile-row" onclick="editProfileField('name','Name')"><div><div class="profile-row-label">Name</div><div class="profile-row-val" id="profNameVal"></div></div></div>
@@ -821,12 +842,12 @@
             const id = overlayStack.pop();
             if (id) {
                 document.getElementById(id).classList.add("hidden");
-                if (id === "dpViewer") dpImgEl.classList.remove("zoomed");
+                if (id === "dpViewer") { dpImgEl.classList.remove("zoomed"); dpImgEl.style.transform = ""; }
             }
         }
         window.addEventListener("popstate", () => {
             if (!document.getElementById("cropModal").classList.contains("hidden")) { closeCropModal(); return; }
-            if (selectedMsg) { clearSelection(); return; }
+            if (selectedIds.size > 0 || selectedMsg) { clearSelection(); return; }
             if (overlayStack.length) { closeTopOverlay(); return; }
             closePanels();
         });
@@ -1098,7 +1119,7 @@
         }
         function openDpViewer() {
             const p = profilesCache[viewingRole] || {}; if (!p.dp) return;
-            dpImgEl.src = p.dp; dpImgEl.classList.remove("zoomed"); openOverlay("dpViewer");
+            dpImgEl.src = p.dp; dpImgEl.classList.remove("zoomed"); dpImgEl.style.transform = ""; openOverlay("dpViewer");
         }
         function downloadCurrentImage() {
             if (!dpImgEl.src) return;
@@ -1221,6 +1242,19 @@
             else btn.classList.remove("hidden");
         });
 
+        // Gesture: Swipe Down at top of chat -> Search & Filters
+        let pullStartY = 0;
+        container.addEventListener("touchstart", e => {
+            if (container.scrollTop <= 2 && e.touches.length === 1) pullStartY = e.touches[0].clientY;
+            else pullStartY = 0;
+        }, { passive: true });
+        container.addEventListener("touchend", e => {
+            if (!pullStartY) return;
+            const dy = e.changedTouches[0].clientY - pullStartY;
+            pullStartY = 0;
+            if (dy > 75 && document.getElementById("searchBar").classList.contains("hidden")) toggleSearchBar();
+        }, { passive: true });
+
         // Search & Starred Filter
         let starFilterOn = false;
         function toggleSearchBar() {
@@ -1263,6 +1297,7 @@
         // Zero-Lag Real-time Engine (Limit Last 50 Messages)
         const msgCache = {};
         let lastDatePill = "", typingTimer, selectedMsg = null, replyData = null, isViewOnce = false, activeVoId = null, currentPinned = null;
+        let selectedIds = new Set();
 
         function initChat() {
             updateHeaderProfile();
@@ -1359,13 +1394,16 @@
             b.className = `msg ${isMe ? "me" : "other"} ${msg.type === "image" && !msg.viewOnce ? "img-bubble" : ""}`;
             b.onclick = () => selectMessage(id);
 
+            // Gesture: Double-Tap to Like (❤️)
             let lastTap = 0;
             b.addEventListener("touchend", e => {
                 const now = Date.now();
                 if (now - lastTap < 270) {
                     e.preventDefault();
                     if (navigator.vibrate) navigator.vibrate(15);
-                    messagesRef.child(`${id}/reactions/${userRole}`).set("❤️");
+                    const cur = (msg.reactions || {})[userRole];
+                    if (cur === "❤️") messagesRef.child(`${id}/reactions/${userRole}`).remove();
+                    else messagesRef.child(`${id}/reactions/${userRole}`).set("❤️");
                 }
                 lastTap = now;
             });
@@ -1379,7 +1417,7 @@
                 else if (isMe) html += `<div class="vo-pill opened">① View once sent</div>`;
                 else html += `<div class="vo-pill" onclick="openViewOnce('${id}',event)">① ${msg.type === "image" ? "Photo" : "Message"}</div>`;
             } else if (msg.type === "text") html += `<span>${fmtText(msg.text)}</span>`;
-            else if (msg.type === "image") html += `<img src="${msg.url}" loading="lazy" onclick="event.stopPropagation(); dpImgEl.src=this.src; dpImgEl.classList.remove('zoomed'); openOverlay('dpViewer');">`;
+            else if (msg.type === "image") html += `<img src="${msg.url}" loading="lazy" onclick="event.stopPropagation(); dpImgEl.src=this.src; dpImgEl.classList.remove('zoomed'); dpImgEl.style.transform=''; openOverlay('dpViewer');">`;
             else if (msg.type === "audio") html += buildVoicePlayerHTML(id, msg.url);
             else if (msg.type === "location") html += `<div class="special-card" onclick="event.stopPropagation()">📍 <strong>Location</strong><br><a href="https://www.google.com/maps?q=${msg.lat},${msg.lng}" target="_blank">Open Maps ↗</a></div>`;
             else if (msg.type === "contact") html += `<div class="special-card" onclick="event.stopPropagation()">👤 <strong>${esc(msg.name)}</strong><br><a href="tel:${esc(msg.phone)}">${esc(msg.phone)}</a></div>`;
@@ -1401,16 +1439,32 @@
             b.innerHTML = html;
             row.appendChild(b);
 
+            const infoIco = document.createElement("div");
+            infoIco.className = "swipe-info-icon";
+            infoIco.textContent = "ⓘ";
+            row.appendChild(infoIco);
+
+            // Gesture: Swipe Right -> Reply | Swipe Left -> Message Info (ⓘ)
             let sx = 0, sy = 0, dx = 0, sw = false;
-            row.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; sw = false; row.style.transition = "none"; }, { passive: true });
+            row.addEventListener("touchstart", e => {
+                sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; sw = false;
+                row.style.transition = "none";
+            }, { passive: true });
             row.addEventListener("touchmove", e => {
                 const mx = e.touches[0].clientX - sx, my = Math.abs(e.touches[0].clientY - sy);
-                if (!sw && my > 12) return;
-                if (mx > 10 && mx < 90) { sw = true; dx = mx; row.style.transform = `translateX(${mx * 0.68}px)`; }
+                if (!sw && my > 14) return;
+                if (mx > 10 && mx < 90) {
+                    sw = true; dx = mx; row.style.transform = `translateX(${mx * 0.68}px)`;
+                } else if (mx < -18 && mx > -95) {
+                    sw = true; dx = mx; row.style.transform = `translateX(${mx * 0.55}px)`;
+                    row.classList.toggle("swiping-left", mx < -48);
+                }
             }, { passive: true });
             row.addEventListener("touchend", () => {
                 row.style.transition = "transform 0.16s ease"; row.style.transform = "translateX(0)";
+                row.classList.remove("swiping-left");
                 if (sw && dx > 52) { selectedMsg = id; startReply(); }
+                else if (sw && dx < -52) { selectedMsg = id; showMsgInfo(); }
             });
             return row;
         }
@@ -1466,7 +1520,30 @@
             pushMsg({ type: "poll", question: q, options: [{ text: o1 }, { text: o2 }], votes: {} }); closeTopOverlay();
         }
 
+        // Voice Recording + Hands-Free Lock Gesture (Hold & Swipe Up)
         let mediaRec, chunks = [], isRecording = false;
+        let micStartY = 0, micLocked = false;
+        const lockBar = document.getElementById("voiceLockBar");
+        const lockText = document.getElementById("voiceLockText");
+
+        actionBtn.addEventListener("touchstart", e => {
+            if (msgInput.value.trim()) return;
+            micStartY = e.touches[0].clientY; micLocked = false;
+            lockBar.classList.remove("hidden", "locked"); lockText.textContent = "↑ Lock";
+        }, { passive: true });
+        actionBtn.addEventListener("touchmove", e => {
+            if (!micStartY || micLocked) return;
+            if (micStartY - e.touches[0].clientY > 55) {
+                micLocked = true; lockBar.classList.add("locked"); lockText.textContent = "Locked";
+                if (navigator.vibrate) navigator.vibrate(25);
+                if (!isRecording) toggleVoiceRecord();
+            }
+        }, { passive: true });
+        actionBtn.addEventListener("touchend", () => {
+            micStartY = 0;
+            if (!micLocked) lockBar.classList.add("hidden");
+        });
+
         async function toggleVoiceRecord() {
             if (!isRecording) {
                 try {
@@ -1478,13 +1555,43 @@
                         r.onloadend = () => pushMsg({ type: "audio", url: r.result });
                         r.readAsDataURL(new Blob(chunks, { type: "audio/webm" }));
                         s.getTracks().forEach(t => t.stop());
+                        micLocked = false; lockBar.classList.add("hidden"); lockBar.classList.remove("locked");
                     };
                     mediaRec.start(); isRecording = true; actionBtn.classList.add("recording"); actionBtn.innerHTML = STOP_SVG;
-                } catch { alert("Mic denied"); }
+                } catch { alert("Mic denied"); lockBar.classList.add("hidden"); }
             } else { mediaRec.stop(); isRecording = false; actionBtn.classList.remove("recording"); actionBtn.innerHTML = MIC_SVG; }
         }
 
-        // Message Selection, Edit (15m), Reaction Toggle & Options
+        // Media Viewer: Swipe Down to Close & Pinch to Zoom
+        const dpViewerEl = document.getElementById("dpViewer");
+        let mvStartY = 0, mvPinchStart = 0, mvScale = 1;
+        dpViewerEl.addEventListener("touchstart", e => {
+            if (e.touches.length === 1 && mvScale <= 1.05) mvStartY = e.touches[0].clientY;
+            else if (e.touches.length === 2) {
+                mvStartY = 0;
+                mvPinchStart = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+            }
+        }, { passive: true });
+        dpViewerEl.addEventListener("touchmove", e => {
+            if (e.touches.length === 2 && mvPinchStart > 0) {
+                const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                mvScale = Math.max(1, Math.min(3.5, dist / mvPinchStart));
+                dpImgEl.style.transform = `scale(${mvScale})`;
+            } else if (e.touches.length === 1 && mvStartY > 0 && mvScale <= 1.05) {
+                const dy = e.touches[0].clientY - mvStartY;
+                if (dy > 0) dpImgEl.style.transform = `translateY(${dy * 0.6}px)`;
+            }
+        }, { passive: true });
+        dpViewerEl.addEventListener("touchend", e => {
+            if (mvStartY > 0 && mvScale <= 1.05) {
+                const dy = (e.changedTouches[0]?.clientY || 0) - mvStartY;
+                if (dy > 90) { mvScale = 1; dpImgEl.style.transform = ""; closeTopOverlay(); }
+                else dpImgEl.style.transform = "";
+            }
+            mvStartY = 0; mvPinchStart = 0;
+        });
+
+        // Message Selection, Multi-Select, Edit (15m), Reaction Toggle & Options
         function canEditMsg(m) {
             return m && m.senderRole === userRole && m.type === "text" && !m.viewOnce && (Date.now() - m.timestamp <= 15 * 60 * 1000);
         }
@@ -1495,21 +1602,43 @@
             if (next !== null && next.trim()) messagesRef.child(selectedMsg).update({ text: next.trim(), edited: true });
             clearSelection();
         }
+        function updateMultiSelectUI() {
+            const countEl = document.getElementById("selCountText");
+            if (countEl) countEl.textContent = selectedIds.size || 1;
+            const single = selectedIds.size === 1;
+            document.getElementById("editMsgBtn").style.display = single && canEditMsg(msgCache[selectedMsg]) ? "block" : "none";
+            document.getElementById("pinMsgBtn").style.display = single ? "block" : "none";
+        }
         function selectMessage(id) {
-            clearSelection(); selectedMsg = id;
+            if (selectedIds.size > 0) {
+                const row = document.getElementById("msg-" + id);
+                if (selectedIds.has(id)) {
+                    selectedIds.delete(id);
+                    if (row) row.classList.remove("selected");
+                    if (selectedIds.size === 0) { clearSelection(); return; }
+                } else {
+                    selectedIds.add(id);
+                    if (row) row.classList.add("selected");
+                }
+                updateMultiSelectUI();
+                return;
+            }
+            selectedIds.clear(); selectedIds.add(id);
+            selectedMsg = id;
             const row = document.getElementById("msg-" + id); if (row) row.classList.add("selected");
             document.getElementById("selectionScrim").classList.remove("hidden");
             document.getElementById("msgActionBar").classList.remove("hidden");
             document.getElementById("reactionBar").classList.remove("hidden");
             const m = msgCache[id];
             document.getElementById("deleteMsgBtn").style.display = m && m.senderRole === userRole ? "inline-flex" : "none";
-            document.getElementById("editMsgBtn").style.display = canEditMsg(m) ? "block" : "none";
             document.getElementById("starMsgBtn").textContent = m && m.starred ? "⭐" : "☆";
             document.getElementById("pinMsgBtn").textContent = (currentPinned && currentPinned.id === id) ? "Unpin" : "Pin";
+            updateMultiSelectUI();
             history.pushState({ sel: true }, "");
         }
         function clearSelection() {
-            if (selectedMsg) { const r = document.getElementById("msg-" + selectedMsg); if (r) r.classList.remove("selected"); }
+            selectedIds.forEach(id => { const r = document.getElementById("msg-" + id); if (r) r.classList.remove("selected"); });
+            selectedIds.clear();
             selectedMsg = null;
             ["selectionScrim", "msgActionBar", "reactionBar", "actionDropdown"].forEach(i => document.getElementById(i).classList.add("hidden"));
         }
@@ -1521,9 +1650,25 @@
             else messagesRef.child(`${selectedMsg}/reactions/${userRole}`).set(em);
             clearSelection();
         }
-        function toggleStarMsg() { if (!selectedMsg) return; messagesRef.child(selectedMsg).update({ starred: !(msgCache[selectedMsg] || {}).starred }); clearSelection(); }
-        function deleteSelectedMsg() { if (selectedMsg && (msgCache[selectedMsg] || {}).senderRole === userRole) messagesRef.child(selectedMsg).remove(); clearSelection(); }
-        function forwardSelectedMsg() { if (!selectedMsg) return; const c = { ...msgCache[selectedMsg], forwarded: true }; delete c.reactions; delete c.replyTo; pushMsg(c); clearSelection(); }
+        function toggleStarMsg() {
+            selectedIds.forEach(id => { messagesRef.child(id).update({ starred: !(msgCache[id] || {}).starred }); });
+            clearSelection();
+        }
+        function deleteSelectedMsg() {
+            if (selectedIds.size > 1) {
+                if (!confirm(`Delete ${selectedIds.size} selected messages?`)) return;
+                selectedIds.forEach(id => { if ((msgCache[id] || {}).senderRole === userRole) messagesRef.child(id).remove(); });
+                clearSelection(); return;
+            }
+            if (selectedMsg && (msgCache[selectedMsg] || {}).senderRole === userRole) messagesRef.child(selectedMsg).remove();
+            clearSelection();
+        }
+        function forwardSelectedMsg() {
+            selectedIds.forEach(id => {
+                const c = { ...msgCache[id], forwarded: true }; delete c.reactions; delete c.replyTo; pushMsg(c);
+            });
+            clearSelection();
+        }
         function togglePinMsg() {
             if (!selectedMsg) return;
             if (currentPinned && currentPinned.id === selectedMsg) pinnedRef.remove();
