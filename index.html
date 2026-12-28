@@ -90,35 +90,35 @@
         /* Header */
         .chat-header {
             position: relative; z-index: 15; height: 60px; flex-shrink: 0;
-            padding: 0 8px 0 12px;
+            padding: 0 6px 0 10px;
             display: flex; align-items: center; justify-content: space-between;
             background: rgba(14, 16, 20, 0.84);
             backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
         }
-        .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+        .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; cursor: pointer; }
         .avatar-wrap { position: relative; flex-shrink: 0; }
         .avatar {
-            width: 40px; height: 40px; border-radius: 50%;
+            width: 38px; height: 38px; border-radius: 50%;
             background: linear-gradient(135deg, #be123c, #4c0519);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 16px; color: #fff;
+            font-weight: 700; font-size: 15px; color: #fff;
             overflow: hidden; border: 1px solid rgba(255,255,255,0.18);
         }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .online-dot { position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2px solid #0e1014; }
+        .online-dot { position: absolute; right: 0; bottom: 0; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; border: 2px solid #0e1014; }
         .header-info { min-width: 0; }
-        .header-info h3 { font-size: 15.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .header-info span#peerStatus { font-size: 12px; color: #a1a1aa; display: block; }
+        .header-info h3 { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-info span#peerStatus { font-size: 11.5px; color: #a1a1aa; display: block; }
         .status-typing { color: #fb7185 !important; font-weight: 600; }
         .days-pill {
-            font-size: 10px; font-weight: 600; color: #fda4af;
+            font-size: 9.5px; font-weight: 600; color: #fda4af;
             background: rgba(225, 29, 72, 0.16); border: 1px solid rgba(251, 113, 133, 0.28);
-            padding: 2px 7px; border-radius: 999px; margin-left: 6px; white-space: nowrap; flex-shrink: 0;
+            padding: 1px 6px; border-radius: 999px; margin-left: 5px; white-space: nowrap; flex-shrink: 0;
         }
         .header-actions { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
         .icon-btn {
-            width: 36px; height: 36px; border-radius: 50%;
+            width: 32px; height: 34px; border-radius: 50%;
             border: none; background: transparent; color: #e4e4e7;
             display: inline-flex; align-items: center; justify-content: center;
             cursor: pointer; flex-shrink: 0;
@@ -196,7 +196,7 @@
         .msg-row.me { justify-content: flex-end; }
         .msg-row.other { justify-content: flex-start; }
         .msg-row.has-reaction { margin-bottom: 12px; }
-        .msg-row.selected .msg { outline: 2px solid rgba(255,255,255,0.55); }
+        .msg-row.selected .msg { outline: 2px solid #38bdf8; filter: brightness(1.08); }
         .swipe-info-icon {
             position: absolute; right: -28px; top: 50%; transform: translateY(-50%);
             font-size: 15px; color: #e4e4e7; opacity: 0; transition: opacity 0.15s; pointer-events: none;
@@ -208,6 +208,7 @@
             border-radius: 16px; font-size: 14.5px; line-height: 1.38;
             position: relative; word-wrap: break-word; overflow-wrap: anywhere;
             cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+            user-select: none; -webkit-user-select: none;
         }
         .msg.me { background: var(--my-bubble); color: var(--my-bubble-text); border-top-right-radius: 4px; }
         .msg.other { background: var(--other-bubble); color: var(--other-bubble-text); border-top-left-radius: 4px; }
@@ -540,17 +541,23 @@
                 </div>
             </div>
             <div class="header-actions">
+                <button class="icon-btn" onclick="startCall('audio')" title="Audio Call">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </button>
+                <button class="icon-btn" onclick="startCall('video')" title="Video Call">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                </button>
                 <button class="icon-btn" onclick="toggleSearchBar()" title="Search">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </button>
                 <button class="icon-btn" onclick="openProfile(userRole)" title="Profile">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </button>
                 <button class="icon-btn" onclick="openOverlay('themeModal')" title="Settings">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2a10 10 0 1 0 10 10c0-.9-.7-1.6-1.6-1.6h-2a1.6 1.6 0 0 1 0-3.2h.3A10 10 0 0 0 12 2z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2a10 10 0 1 0 10 10c0-.9-.7-1.6-1.6-1.6h-2a1.6 1.6 0 0 1 0-3.2h.3A10 10 0 0 0 12 2z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/></svg>
                 </button>
                 <button class="icon-btn" onclick="location.reload()" title="Lock">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </button>
             </div>
         </div>
@@ -894,6 +901,15 @@
         document.getElementById("nameInput").addEventListener("keypress", e => { if (e.key === "Enter") verifyName(); });
         document.getElementById("passInput").addEventListener("keypress", e => { if (e.key === "Enter") verifyPassword(); });
 
+        // Audio & Video Call (Instant Private Room via Jitsi Meet)
+        function startCall(mode) {
+            const room = `2moon-alfy-rose-${new Date().toISOString().slice(0,10).replace(/-/g,"")}`;
+            const url = `https://meet.jit.si/${room}#config.startWithVideoMuted=${mode === "audio"}`;
+            const label = mode === "audio" ? "📞 Audio Call started — Tap to join" : "📹 Video Call started — Tap to join";
+            pushMsg({ type: "call", callMode: mode, url: url, text: label });
+            window.open(url, "_blank");
+        }
+
         // Theme Engine
         let themeScope = localStorage.getItem("moon_theme_scope") || "both";
         let sharedThemeCache = null;
@@ -1163,19 +1179,19 @@
             document.getElementById("newDayTitle").value = ""; document.getElementById("newDayDate").value = "";
         }
 
-        // Theme-Synced Custom Voice Message Player
+        // Theme-Synced Custom Voice Message Player (Multi-Select Aware)
         const activeAudios = {};
         const wavePattern = [28, 52, 35, 78, 92, 48, 66, 100, 58, 38, 84, 72, 44, 96, 62, 34, 80, 54, 70, 42, 60, 30];
         function buildVoicePlayerHTML(id, url) {
             const bars = wavePattern.map((h, i) => `<span class="voice-bar" data-idx="${i}" style="height:${Math.round(h * 0.28)}px;"></span>`).join("");
             return `
-                <div class="voice-msg" id="vm-${id}" onclick="event.stopPropagation()">
-                    <button type="button" class="voice-play-btn" onclick="toggleVoicePlay('${id}', '${url}')">
+                <div class="voice-msg" id="vm-${id}" onclick="if(selectedIds.size>0){selectMessage('${id}');event.stopPropagation();}else{event.stopPropagation();}">
+                    <button type="button" class="voice-play-btn" onclick="if(selectedIds.size>0){selectMessage('${id}');event.stopPropagation();}else{toggleVoicePlay('${id}', '${url}');}">
                         <svg class="v-ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                         <svg class="v-ico-pause hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
                     </button>
                     <div style="flex:1;min-width:0;">
-                        <div class="voice-bars" onclick="seekVoice('${id}', event)">${bars}</div>
+                        <div class="voice-bars" onclick="if(selectedIds.size>0){selectMessage('${id}');event.stopPropagation();}else{seekVoice('${id}', event);}">${bars}</div>
                         <div class="voice-dur" id="vd-${id}">0:00</div>
                     </div>
                 </div>`;
@@ -1388,15 +1404,27 @@
             const reacts = msg.reactions ? Object.values(msg.reactions) : [];
             const row = document.createElement("div");
             row.id = "msg-" + id;
-            row.className = `msg-row ${isMe ? "me" : "other"} ${reacts.length ? "has-reaction" : ""}`;
+            row.className = `msg-row ${isMe ? "me" : "other"} ${reacts.length ? "has-reaction" : ""} ${selectedIds.has(id) ? "selected" : ""}`;
 
             const b = document.createElement("div");
             b.className = `msg ${isMe ? "me" : "other"} ${msg.type === "image" && !msg.viewOnce ? "img-bubble" : ""}`;
-            b.onclick = () => selectMessage(id);
+
+            // Long-press (450ms) to enter Multi-Select, Tap when active to toggle
+            let lpTimer;
+            b.addEventListener("touchstart", () => {
+                lpTimer = setTimeout(() => {
+                    if (navigator.vibrate) navigator.vibrate(20);
+                    selectMessage(id);
+                }, 450);
+            }, { passive: true });
+            b.addEventListener("touchmove", () => clearTimeout(lpTimer), { passive: true });
+            b.addEventListener("touchend", () => clearTimeout(lpTimer), { passive: true });
+            b.onclick = () => { if (selectedIds.size > 0) selectMessage(id); };
 
             // Gesture: Double-Tap to Like (❤️)
             let lastTap = 0;
             b.addEventListener("touchend", e => {
+                if (selectedIds.size > 0) return;
                 const now = Date.now();
                 if (now - lastTap < 270) {
                     e.preventDefault();
@@ -1417,8 +1445,9 @@
                 else if (isMe) html += `<div class="vo-pill opened">① View once sent</div>`;
                 else html += `<div class="vo-pill" onclick="openViewOnce('${id}',event)">① ${msg.type === "image" ? "Photo" : "Message"}</div>`;
             } else if (msg.type === "text") html += `<span>${fmtText(msg.text)}</span>`;
-            else if (msg.type === "image") html += `<img src="${msg.url}" loading="lazy" onclick="event.stopPropagation(); dpImgEl.src=this.src; dpImgEl.classList.remove('zoomed'); dpImgEl.style.transform=''; openOverlay('dpViewer');">`;
+            else if (msg.type === "image") html += `<img src="${msg.url}" loading="lazy" onclick="if(selectedIds.size>0){selectMessage('${id}');event.stopPropagation();}else{event.stopPropagation();dpImgEl.src=this.src;dpImgEl.classList.remove('zoomed');dpImgEl.style.transform='';openOverlay('dpViewer');}">`;
             else if (msg.type === "audio") html += buildVoicePlayerHTML(id, msg.url);
+            else if (msg.type === "call") html += `<div class="special-card" onclick="event.stopPropagation()"><strong>${esc(msg.text)}</strong><br><a href="${msg.url}" target="_blank">Join Call ↗</a></div>`;
             else if (msg.type === "location") html += `<div class="special-card" onclick="event.stopPropagation()">📍 <strong>Location</strong><br><a href="https://www.google.com/maps?q=${msg.lat},${msg.lng}" target="_blank">Open Maps ↗</a></div>`;
             else if (msg.type === "contact") html += `<div class="special-card" onclick="event.stopPropagation()">👤 <strong>${esc(msg.name)}</strong><br><a href="tel:${esc(msg.phone)}">${esc(msg.phone)}</a></div>`;
             else if (msg.type === "document") html += `<div class="special-card" onclick="event.stopPropagation()">📄 <strong>${esc(msg.fileName)}</strong><br><a href="${msg.url}" download="${esc(msg.fileName)}">Download ⬇</a></div>`;
@@ -1591,7 +1620,7 @@
             mvStartY = 0; mvPinchStart = 0;
         });
 
-        // Message Selection, Multi-Select, Edit (15m), Reaction Toggle & Options
+        // Message Selection, Fixed Multi-Select & Delete (Voice, Photo, Text)
         function canEditMsg(m) {
             return m && m.senderRole === userRole && m.type === "text" && !m.viewOnce && (Date.now() - m.timestamp <= 15 * 60 * 1000);
         }
@@ -1610,31 +1639,25 @@
             document.getElementById("pinMsgBtn").style.display = single ? "block" : "none";
         }
         function selectMessage(id) {
-            if (selectedIds.size > 0) {
-                const row = document.getElementById("msg-" + id);
-                if (selectedIds.has(id)) {
-                    selectedIds.delete(id);
-                    if (row) row.classList.remove("selected");
-                    if (selectedIds.size === 0) { clearSelection(); return; }
-                } else {
-                    selectedIds.add(id);
-                    if (row) row.classList.add("selected");
-                }
-                updateMultiSelectUI();
-                return;
+            const row = document.getElementById("msg-" + id);
+            if (!row) return;
+            if (selectedIds.has(id)) {
+                selectedIds.delete(id);
+                row.classList.remove("selected");
+                if (selectedIds.size === 0) { clearSelection(); return; }
+            } else {
+                selectedIds.add(id);
+                row.classList.add("selected");
             }
-            selectedIds.clear(); selectedIds.add(id);
-            selectedMsg = id;
-            const row = document.getElementById("msg-" + id); if (row) row.classList.add("selected");
+            selectedMsg = Array.from(selectedIds)[selectedIds.size - 1];
             document.getElementById("selectionScrim").classList.remove("hidden");
             document.getElementById("msgActionBar").classList.remove("hidden");
-            document.getElementById("reactionBar").classList.remove("hidden");
-            const m = msgCache[id];
-            document.getElementById("deleteMsgBtn").style.display = m && m.senderRole === userRole ? "inline-flex" : "none";
+            document.getElementById("reactionBar").classList.toggle("hidden", selectedIds.size !== 1);
+            document.getElementById("deleteMsgBtn").style.display = "inline-flex";
+            const m = msgCache[selectedMsg];
             document.getElementById("starMsgBtn").textContent = m && m.starred ? "⭐" : "☆";
-            document.getElementById("pinMsgBtn").textContent = (currentPinned && currentPinned.id === id) ? "Unpin" : "Pin";
+            document.getElementById("pinMsgBtn").textContent = (currentPinned && currentPinned.id === selectedMsg) ? "Unpin" : "Pin";
             updateMultiSelectUI();
-            history.pushState({ sel: true }, "");
         }
         function clearSelection() {
             selectedIds.forEach(id => { const r = document.getElementById("msg-" + id); if (r) r.classList.remove("selected"); });
@@ -1655,12 +1678,20 @@
             clearSelection();
         }
         function deleteSelectedMsg() {
-            if (selectedIds.size > 1) {
-                if (!confirm(`Delete ${selectedIds.size} selected messages?`)) return;
-                selectedIds.forEach(id => { if ((msgCache[id] || {}).senderRole === userRole) messagesRef.child(id).remove(); });
-                clearSelection(); return;
+            if (selectedIds.size === 0) return;
+            const deletable = Array.from(selectedIds).filter(id => msgCache[id] && msgCache[id].senderRole === userRole);
+            if (deletable.length === 0) {
+                alert("You can only delete messages sent by you.");
+                clearSelection();
+                return;
             }
-            if (selectedMsg && (msgCache[selectedMsg] || {}).senderRole === userRole) messagesRef.child(selectedMsg).remove();
+            if (!confirm(`Delete ${deletable.length} message(s)?`)) return;
+            deletable.forEach(id => {
+                messagesRef.child(id).remove();
+                const el = document.getElementById("msg-" + id);
+                if (el) el.remove();
+                delete msgCache[id];
+            });
             clearSelection();
         }
         function forwardSelectedMsg() {
