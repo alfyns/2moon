@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>2 Moon</title>
+    <title>Feast Calendar</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#6d1a30">
+    <meta name="theme-color" content="#4c1420">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="2 Moon">
-    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1823/1823397.png">
+    <meta name="apple-mobile-web-app-title" content="Feast Calendar">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3652/3652191.png">
     <style>
         :root {
             --my-bubble: #6d1a30;
@@ -28,17 +28,80 @@
         .hidden { display: none !important; }
         .file-input-hidden { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; z-index: -1; }
 
-        /* Splash Screen */
-        #splashScreen {
-            position: fixed; inset: 0; z-index: 200;
-            background: radial-gradient(circle at 50% 42%, #581024 0%, #14060b 55%, #070709 100%);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: opacity 0.45s ease;
+        /* Modern Disguise: Saints & Feast Calendar */
+        #disguiseApp {
+            position: fixed; inset: 0; z-index: 150;
+            background: #f6f4ef; color: #1c1917;
+            display: flex; flex-direction: column;
+            overflow-y: auto; -webkit-overflow-scrolling: touch;
         }
-        #splashScreen.fade-out { opacity: 0; pointer-events: none; }
-        .splash-moon { font-size: 56px; filter: drop-shadow(0 0 24px rgba(225,29,72,0.8)); animation: splashPulse 1.4s ease-in-out infinite alternate; }
-        .splash-title { margin-top: 12px; font-size: 22px; font-weight: 700; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
-        @keyframes splashPulse { from { transform: scale(0.95); } to { transform: scale(1.06); } }
+        .dg-header {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(76, 20, 32, 0.96);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            color: #fff; padding: 14px 16px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 18px rgba(76, 20, 32, 0.22);
+        }
+        .dg-header h1 {
+            font-size: 17.5px; font-weight: 700; letter-spacing: 0.2px;
+            user-select: none; -webkit-user-select: none; cursor: pointer;
+            display: flex; align-items: center; gap: 7px;
+        }
+        .dg-actions { display: flex; align-items: center; gap: 8px; }
+        .dg-install-btn {
+            font-size: 11px; font-weight: 600; color: #4c1420;
+            background: #fef3c7; border: none; padding: 5px 10px;
+            border-radius: 999px; cursor: pointer;
+        }
+        .dg-date-badge {
+            font-size: 11px; background: rgba(255,255,255,0.16);
+            padding: 5px 10px; border-radius: 999px; font-weight: 600;
+        }
+        .dg-search-wrap {
+            padding: 12px 14px 8px 14px; background: #f6f4ef;
+            display: flex; gap: 8px; max-width: 520px; width: 100%; margin: 0 auto;
+        }
+        .dg-search-wrap input {
+            flex: 1; min-width: 0; padding: 10px 14px; border-radius: 12px;
+            border: 1px solid #e5e1d8; background: #fff;
+            font-size: 13.5px; outline: none; color: #1c1917;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        .dg-search-wrap button {
+            padding: 10px 16px; border-radius: 12px; border: none;
+            background: #4c1420; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
+        }
+        .dg-list {
+            padding: 8px 14px 36px 14px; display: flex; flex-direction: column; gap: 12px;
+            max-width: 520px; width: 100%; margin: 0 auto;
+        }
+        .dg-today-banner {
+            background: linear-gradient(135deg, #4c1420 0%, #7c1d2e 100%);
+            color: #fff; border-radius: 18px; padding: 16px;
+            box-shadow: 0 10px 24px rgba(76, 20, 32, 0.25);
+        }
+        .dg-today-banner .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.9px; opacity: 0.85; font-weight: 600; }
+        .dg-today-banner .ttl { font-size: 16.5px; font-weight: 700; margin-top: 4px; }
+        .dg-today-banner .sub { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+        .dg-card {
+            background: #ffffff; border-radius: 16px;
+            padding: 12px; display: flex; gap: 13px; align-items: center;
+            box-shadow: 0 4px 14px rgba(28, 25, 23, 0.05);
+            border: 1px solid #ede9e0;
+        }
+        .dg-card img {
+            width: 70px; height: 70px; border-radius: 14px;
+            object-fit: cover; flex-shrink: 0; background: #ede9e0;
+        }
+        .dg-card-info { min-width: 0; flex: 1; }
+        .dg-card-date {
+            font-size: 10.5px; font-weight: 700; color: #7c1d2e;
+            letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 2px;
+        }
+        .dg-card-title { font-size: 14.5px; font-weight: 700; color: #1c1917; }
+        .dg-card-ml { font-size: 13px; color: #44403c; margin-top: 2px; }
+        .dg-card-desc { font-size: 11.5px; color: #78716c; margin-top: 4px; line-height: 1.4; }
 
         /* Lock Screen */
         .lock-bg {
@@ -450,16 +513,26 @@
 </head>
 <body>
 
-    <!-- Splash Screen -->
-    <div id="splashScreen">
-        <div class="splash-moon">🌕</div>
-        <div class="splash-title">2 Moon</div>
+    <!-- Modern Disguise Front Screen: Saints & Feast Calendar -->
+    <div id="disguiseApp">
+        <div class="dg-header">
+            <h1 id="dgTitle" onclick="handleSecretTap()">✝ Saints &amp; Feast</h1>
+            <div class="dg-actions">
+                <button id="dgInstallBtn" class="dg-install-btn hidden" onclick="installFeastApp()">Install</button>
+                <span class="dg-date-badge" id="dgTodayBadge">Today</span>
+            </div>
+        </div>
+        <div class="dg-search-wrap">
+            <input type="text" id="dgSearchInput" placeholder="Search any saint (e.g., St. Francis)...">
+            <button onclick="searchAnySaint()">Search</button>
+        </div>
+        <div class="dg-list" id="dgList"></div>
     </div>
 
-    <div id="lockBg" class="lock-bg"></div>
+    <div id="lockBg" class="lock-bg hidden"></div>
 
     <!-- Step 1 -->
-    <div id="step1" class="lock-card">
+    <div id="step1" class="lock-card hidden">
         <h2>Private Access</h2>
         <p>Enter your name</p>
         <input type="text" id="nameInput" placeholder="Name..." autocomplete="off">
@@ -794,16 +867,247 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
     <script>
+        // ==========================================
+        // PWA INSTALL (Android) + SERVICE WORKER
+        // ==========================================
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+        }
+        let deferredPrompt = null;
+        window.addEventListener("beforeinstallprompt", e => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById("dgInstallBtn");
+            if (btn) btn.classList.remove("hidden");
+        });
+        async function installFeastApp() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === "accepted") document.getElementById("dgInstallBtn").classList.add("hidden");
+            deferredPrompt = null;
+        }
+
+        // ==========================================
+        // DISGUISE: SAINTS & FEAST CALENDAR (CalAPI + Wikipedia Live)
+        // ==========================================
+        const saintsData = [
+            {
+                date: "Dec 28 • ഡിസംബർ 28",
+                en: "The Holy Innocents",
+                ml: "പരിശുദ്ധ നിഷ്കളങ്ക ശിശുക്കൾ",
+                desc: "ബെത്‌ലഹേമിലെ ശിശുക്കളുടെ ഓർമ്മദിനം. • Feast commemorating the infants of Bethlehem.",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Giotto_-_Scrovegni_-_-23-_-_Massacre_of_the_Innocents.jpg/320px-Giotto_-_Scrovegni_-_-23-_-_Massacre_of_the_Innocents.jpg"
+            },
+            {
+                date: "Dec 27 • ഡിസംബർ 27",
+                en: "St. John the Apostle",
+                ml: "വി. യോഹന്നാൻ അപ്പോസ്തലൻ",
+                desc: "സുവിശേഷകനും യേശുവിന്റെ പ്രിയ ശിഷ്യനും. • Evangelist and the beloved disciple.",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/El_Greco_-_Saint_John_the_Evangelist_-_Prado.jpg/320px-El_Greco_-_Saint_John_the_Evangelist_-_Prado.jpg"
+            },
+            {
+                date: "Dec 26 • ഡിസംബർ 26",
+                en: "St. Stephen (First Martyr)",
+                ml: "വി. സ്റ്റീഫൻ (പ്രഥമ രക്തസാക്ഷി)",
+                desc: "സഭയിലെ ആദ്യ രക്തസാക്ഷിയുടെ തിരുനാൾ. • Feast of the first Christian martyr.",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Juan_de_Juanes_-_St._Stephen_-_Prado.jpg/320px-Juan_de_Juanes_-_St._Stephen_-_Prado.jpg"
+            },
+            {
+                date: "Jan 3 • ജനുവരി 3",
+                en: "St. Kuriakose Elias Chavara",
+                ml: "വി. കുര്യാക്കോസ് ഏലിയാസ് ചാവറ",
+                desc: "കേരളത്തിന്റെ പ്രഥമ വിശുദ്ധരിൽ ഒരാൾ. • Founder of CMI & CMC congregations.",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/St._Kuriakose_Elias_Chavara.jpg/320px-St._Kuriakose_Elias_Chavara.jpg"
+            },
+            {
+                date: "Jul 28 • ജൂലൈ 28",
+                en: "St. Alphonsa",
+                ml: "വി. അൽഫോൻസാമ്മ",
+                desc: "ഭരണങ്ങാനം വിശുദ്ധയുടെ തിരുനാൾ. • First canonized woman saint from India.",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/St._Alphonsa_of_the_Immaculate_Conception.jpg/320px-St._Alphonsa_of_the_Immaculate_Conception.jpg"
+            },
+            {
+                date: "Sep 5 • സെപ്റ്റംബർ 5",
+                en: "St. Teresa of Kolkata",
+                ml: "വി. മദർ തെരേസ",
+                desc: "കരുണയുടെയും സ്നേഹത്തിന്റെയും പ്രതീകം. • Dedicated her life to the poorest of the poor.",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Mother_Teresa_1.jpg/320px-Mother_Teresa_1.jpg"
+            },
+            {
+                date: "Mar 19 • മാർച്ച് 19",
+                en: "St. Joseph",
+                ml: "വി. യൗസേപ്പിതാവ്",
+                desc: "തിരുക്കുടുംബത്തിന്റെ സംരക്ഷകൻ. • Foster father of Jesus & patron of families.",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Guido_Reni_-_Saint_Joseph_with_the_Infant_Jesus.jpg/320px-Guido_Reni_-_Saint_Joseph_with_the_Infant_Jesus.jpg"
+            },
+            {
+                date: "Aug 15 • ഓഗസ്റ്റ് 15",
+                en: "Feast of the Assumption",
+                ml: "മാതാവിന്റെ സ്വർഗ്ഗാരോപണ തിരുനാൾ",
+                desc: "പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ തിരുനാൾ. • Solemnity of the Blessed Virgin Mary.",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Titian_Assunta.jpg/320px-Titian_Assunta.jpg"
+            }
+        ];
+
+        const FALLBACK_SAINT_IMG = "https://cdn-icons-png.flaticon.com/512/3652/3652191.png";
+
+        async function renderDisguiseApp() {
+            const list = document.getElementById("dgList");
+            if (!list) return;
+            const today = new Date();
+            document.getElementById("dgTodayBadge").textContent = today.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+
+            let html = `<div id="dgTodayBannerWrap"></div>`;
+            html += saintsData.map(s => `
+                <div class="dg-card">
+                    <img src="${s.img}" alt="${s.en}" onerror="this.src='${FALLBACK_SAINT_IMG}'">
+                    <div class="dg-card-info">
+                        <div class="dg-card-date">${s.date}</div>
+                        <div class="dg-card-title">${s.en}</div>
+                        <div class="dg-card-ml">${s.ml}</div>
+                        <div class="dg-card-desc">${s.desc}</div>
+                    </div>
+                </div>
+            `).join("");
+            list.innerHTML = html;
+
+            try {
+                const res = await fetch("https://calapi.inadiutorium.cz/api/v0/en/calendars/general-en/today");
+                if (res.ok) {
+                    const data = await res.json();
+                    const cel = (data.celebrations && data.celebrations[0]) || null;
+                    const wrap = document.getElementById("dgTodayBannerWrap");
+                    if (cel && wrap) {
+                        wrap.innerHTML = `
+                            <div class="dg-today-banner">
+                                <div class="lbl">Today's Liturgical Feast • ഇന്നത്തെ തിരുനാൾ (${data.season || "ordinary"})</div>
+                                <div class="ttl">${cel.title}</div>
+                                <div class="sub">Colour: ${cel.colour || "—"} • Rank: ${cel.rank || "—"}</div>
+                            </div>
+                        `;
+                    }
+                }
+            } catch {}
+        }
+        renderDisguiseApp();
+
+        async function searchAnySaint() {
+            const q = document.getElementById("dgSearchInput").value.trim();
+            const list = document.getElementById("dgList");
+            if (!q) { renderDisguiseApp(); return; }
+
+            list.innerHTML = `<div style="text-align:center;padding:20px;color:#6b7280;font-size:13.5px;">Searching "${q}"...</div>`;
+            try {
+                const localMatches = saintsData.filter(s =>
+                    s.en.toLowerCase().includes(q.toLowerCase()) ||
+                    s.ml.toLowerCase().includes(q.toLowerCase()) ||
+                    s.date.toLowerCase().includes(q.toLowerCase())
+                );
+                const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(q)}`);
+                const wikiData = res.ok ? await res.json() : null;
+
+                let html = "";
+                if (localMatches.length) {
+                    html += localMatches.map(s => `
+                        <div class="dg-card">
+                            <img src="${s.img}" alt="${s.en}" onerror="this.src='${FALLBACK_SAINT_IMG}'">
+                            <div class="dg-card-info">
+                                <div class="dg-card-date">${s.date}</div>
+                                <div class="dg-card-title">${s.en}</div>
+                                <div class="dg-card-ml">${s.ml}</div>
+                                <div class="dg-card-desc">${s.desc}</div>
+                            </div>
+                        </div>
+                    `).join("");
+                }
+                if (wikiData && wikiData.title && wikiData.extract) {
+                    const img = (wikiData.thumbnail && wikiData.thumbnail.source) || FALLBACK_SAINT_IMG;
+                    html += `
+                        <div class="dg-card">
+                            <img src="${img}" alt="${wikiData.title}" onerror="this.src='${FALLBACK_SAINT_IMG}'">
+                            <div class="dg-card-info">
+                                <div class="dg-card-date">Feast / Biography</div>
+                                <div class="dg-card-title">${wikiData.title}</div>
+                                <div class="dg-card-desc">${wikiData.extract.slice(0, 145)}...</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                list.innerHTML = html || `<div style="text-align:center;padding:20px;color:#6b7280;font-size:13.5px;">No saint found. Try full name (e.g., "Saint Anthony of Padua").</div>`;
+            } catch {
+                list.innerHTML = `<div style="text-align:center;padding:20px;color:#6b7280;font-size:13.5px;">Check internet connection to search online.</div>`;
+            }
+        }
+        document.getElementById("dgSearchInput").addEventListener("keypress", e => {
+            if (e.key === "Enter") searchAnySaint();
+        });
+
+        // Secret Trigger: Tap "✝ Saints & Feast" title 5 times quickly to open 2 Moon lock
+        let secretTapCount = 0, secretTapTimer;
+        function handleSecretTap() {
+            secretTapCount++;
+            clearTimeout(secretTapTimer);
+            secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2000);
+            if (secretTapCount >= 5) {
+                secretTapCount = 0;
+                document.getElementById("disguiseApp").classList.add("hidden");
+                document.getElementById("lockBg").classList.remove("hidden");
+                document.getElementById("step1").classList.remove("hidden");
+                document.getElementById("nameInput").focus();
+            }
+        }
+
+        // ==========================================
+        // STEALTH SAINTS / FEAST CALENDAR NOTIFICATIONS (SW-backed)
+        // ==========================================
+        const stealthPresets = {
+            text: [
+                { title: "Feast Calendar", body: "ഇന്നത്തെ വിശുദ്ധന്റെ ജീവചരിത്രം • Today's saint story." },
+                { title: "Daily Saint", body: "നാളത്തെ തിരുനാൾ വിവരങ്ങൾ • Upcoming feast note." },
+                { title: "Liturgical Calendar", body: "ഇന്നത്തെ സഭാ കലണ്ടർ കുറിപ്പ് • Today's calendar note." },
+                { title: "Feast Alert", body: "പുതിയ തിരുനാൾ ഓർമ്മപ്പെടുത്തൽ • Feast day reminder." }
+            ],
+            media: [
+                { title: "Feast Calendar", body: "വിശുദ്ധന്റെ ചിത്രവും കുറിപ്പും • Saint reflection & image." },
+                { title: "Daily Saint", body: "പ്രാർത്ഥനയും ഓഡിയോ കുറിപ്പും • Audio reflection ready." }
+            ],
+            call: [
+                { title: "Feast Calendar", body: "തിരുനാൾ പ്രാർത്ഥനാ ലിങ്ക് • Feast prayer link updated." }
+            ]
+        };
+
+        async function showStealthNotification(msgType = "text") {
+            if (!document.hidden) return;
+            const category = (msgType === "call") ? "call" : (msgType === "image" || msgType === "audio" ? "media" : "text");
+            const list = stealthPresets[category];
+            const pick = list[Math.floor(Math.random() * list.length)];
+            document.title = pick.title;
+
+            if ("Notification" in window && Notification.permission === "granted") {
+                const reg = await navigator.serviceWorker?.getRegistration();
+                const opts = {
+                    body: pick.body,
+                    icon: FALLBACK_SAINT_IMG,
+                    badge: FALLBACK_SAINT_IMG,
+                    tag: "feast-calendar-note",
+                    vibrate: [80, 60, 80],
+                    renotify: true
+                };
+                if (reg && reg.showNotification) {
+                    reg.showNotification(pick.title, opts);
+                } else {
+                    new Notification(pick.title, opts);
+                }
+            }
+        }
+
+        // ==========================================
+        // 2 MOON PRIVATE CHAT ENGINE
+        // ==========================================
         const MIC_SVG = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>`;
         const SEND_SVG = `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>`;
         const STOP_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
-
-        window.addEventListener("load", () => {
-            setTimeout(() => {
-                const sp = document.getElementById("splashScreen");
-                if (sp) { sp.classList.add("fade-out"); setTimeout(() => sp.remove(), 450); }
-            }, 900);
-        });
 
         firebase.initializeApp({
             apiKey: "AIzaSyDKepVa91AVP79E9Unxkwcg5E4GQLcsMfk",
@@ -828,7 +1132,6 @@
         actionBtn.innerHTML = MIC_SVG;
         dpImgEl.addEventListener("click", () => dpImgEl.classList.toggle("zoomed"));
 
-        // Relationship Days Counter (From 2026-09-08)
         function updateDaysCounter() {
             const start = new Date("2026-09-08T00:00:00");
             const days = Math.max(0, Math.floor((Date.now() - start) / 86400000));
@@ -837,7 +1140,6 @@
         }
         updateDaysCounter();
 
-        // Native Back Button / Overlay Manager
         let overlayStack = [];
         function openOverlay(id) {
             closePanels();
@@ -945,7 +1247,6 @@
             document.getElementById("bwToggle").checked = !!(d && d.isBW);
             document.getElementById("dimSlider").value = dim;
             document.getElementById("dimText").textContent = dim + "%";
-
             const bothBtn = document.getElementById("scopeBothBtn");
             const meBtn = document.getElementById("scopeMeBtn");
             bothBtn.style.background = themeScope === "both" ? "var(--my-bubble)" : "transparent";
@@ -983,7 +1284,7 @@
             r.readAsDataURL(file);
         }
 
-        // WhatsApp-style Crop & Adjust (DP + Wallpaper)
+        // Crop & Adjust (DP + Wallpaper)
         let cropState = { mode: "dp", img: null, scale: 1, minScale: 1, x: 0, y: 0, frameW: 260, frameH: 260, outW: 400, outH: 400, onSave: null };
         const cropImgEl = document.getElementById("cropImg");
         const cropZoomEl = document.getElementById("cropZoom");
@@ -1139,7 +1440,7 @@
         }
         function downloadCurrentImage() {
             if (!dpImgEl.src) return;
-            const a = document.createElement("a"); a.href = dpImgEl.src; a.download = "2moon-image.jpg"; a.click();
+            const a = document.createElement("a"); a.href = dpImgEl.src; a.download = "image.jpg"; a.click();
         }
 
         // Special Days & Birthdays
@@ -1231,8 +1532,8 @@
             a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * a.duration;
         }
 
-        // Notification Sound & Unread Badge
-        let unreadCount = 0; const baseTitle = "2 Moon";
+        // Unread Badge & Visibility
+        let unreadCount = 0; const baseTitle = "Feast Calendar";
         function playPopSound() {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1295,7 +1596,7 @@
         // Export & Clear Chat
         function exportChatBackup() {
             const keys = Object.keys(msgCache); if (!keys.length) { alert("No messages to export."); return; }
-            let out = `=== 2 MOON PRIVATE CHAT BACKUP ===\nExported: ${new Date().toLocaleString()}\n\n`;
+            let out = `=== PRIVATE CHAT BACKUP ===\nExported: ${new Date().toLocaleString()}\n\n`;
             keys.forEach(id => {
                 const m = msgCache[id], who = m.senderRole === "alfy" ? "Alfy" : "Rosemary";
                 const body = m.viewOnce ? "[View Once]" : (m.type === "text" ? m.text : `[${m.type}] ${m.fileName || ""}`);
@@ -1303,7 +1604,7 @@
             });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(new Blob([out], { type: "text/plain;charset=utf-8" }));
-            a.download = `2moon-backup-${new Date().toISOString().slice(0,10)}.txt`; a.click();
+            a.download = `chat-backup-${new Date().toISOString().slice(0,10)}.txt`; a.click();
         }
         function clearEntireChat() {
             if (!confirm("Clear all messages for both Alfy & Rosemary? This cannot be undone.")) return;
@@ -1316,6 +1617,9 @@
         let selectedIds = new Set();
 
         function initChat() {
+            if ("Notification" in window && Notification.permission === "default") {
+                Notification.requestPermission();
+            }
             updateHeaderProfile();
             const mySt = statusRef.child(userRole);
             mySt.set({ state: "online", lastSeen: firebase.database.ServerValue.TIMESTAMP });
@@ -1351,7 +1655,7 @@
                     playPopSound();
                     if (document.hidden || !isNearBottom()) {
                         unreadCount++; updateUnreadBadge();
-                        if (document.hidden) document.title = `(${unreadCount}) New message`;
+                        if (document.hidden) showStealthNotification(msg.type);
                     }
                 }
                 appendMessageRow(id, msg);
@@ -1409,7 +1713,6 @@
             const b = document.createElement("div");
             b.className = `msg ${isMe ? "me" : "other"} ${msg.type === "image" && !msg.viewOnce ? "img-bubble" : ""}`;
 
-            // Long-press (450ms) to enter Multi-Select, Tap when active to toggle
             let lpTimer;
             b.addEventListener("touchstart", () => {
                 lpTimer = setTimeout(() => {
@@ -1421,7 +1724,6 @@
             b.addEventListener("touchend", () => clearTimeout(lpTimer), { passive: true });
             b.onclick = () => { if (selectedIds.size > 0) selectMessage(id); };
 
-            // Gesture: Double-Tap to Like (❤️)
             let lastTap = 0;
             b.addEventListener("touchend", e => {
                 if (selectedIds.size > 0) return;
@@ -1473,7 +1775,6 @@
             infoIco.textContent = "ⓘ";
             row.appendChild(infoIco);
 
-            // Gesture: Swipe Right -> Reply | Swipe Left -> Message Info (ⓘ)
             let sx = 0, sy = 0, dx = 0, sw = false;
             row.addEventListener("touchstart", e => {
                 sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; sw = false;
@@ -1549,7 +1850,7 @@
             pushMsg({ type: "poll", question: q, options: [{ text: o1 }, { text: o2 }], votes: {} }); closeTopOverlay();
         }
 
-        // Voice Recording + Hands-Free Lock Gesture (Hold & Swipe Up)
+        // Voice Recording + Hands-Free Lock Gesture
         let mediaRec, chunks = [], isRecording = false;
         let micStartY = 0, micLocked = false;
         const lockBar = document.getElementById("voiceLockBar");
@@ -1620,7 +1921,7 @@
             mvStartY = 0; mvPinchStart = 0;
         });
 
-        // Message Selection, Fixed Multi-Select & Delete (Voice, Photo, Text)
+        // Message Selection, Fixed Multi-Select & Delete
         function canEditMsg(m) {
             return m && m.senderRole === userRole && m.type === "text" && !m.viewOnce && (Date.now() - m.timestamp <= 15 * 60 * 1000);
         }
