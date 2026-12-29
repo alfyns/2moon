@@ -89,7 +89,9 @@
             padding: 12px; display: flex; gap: 13px; align-items: center;
             box-shadow: 0 4px 14px rgba(28, 25, 23, 0.05);
             border: 1px solid #ede9e0;
+            cursor: pointer; transition: transform 0.12s ease;
         }
+        .dg-card:active { transform: scale(0.98); }
         .dg-card img {
             width: 70px; height: 70px; border-radius: 14px;
             object-fit: cover; flex-shrink: 0; background: #ede9e0;
@@ -102,6 +104,52 @@
         .dg-card-title { font-size: 14.5px; font-weight: 700; color: #1c1917; }
         .dg-card-ml { font-size: 13px; color: #44403c; margin-top: 2px; }
         .dg-card-desc { font-size: 11.5px; color: #78716c; margin-top: 4px; line-height: 1.4; }
+
+        /* Saint Detail Modal (Full Biography View) */
+        #saintDetailModal {
+            position: fixed; inset: 0; z-index: 160;
+            background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px);
+            display: flex; align-items: flex-end; justify-content: center;
+        }
+        .sd-sheet {
+            width: 100%; max-width: 520px; max-height: 88dvh;
+            background: #f6f4ef; color: #1c1917;
+            border-radius: 24px 24px 0 0; overflow-y: auto;
+            display: flex; flex-direction: column;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.35);
+            animation: slideUp 0.22s ease;
+        }
+        @keyframes slideUp { from { transform: translateY(40px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+        .sd-hero {
+            position: relative; width: 100%; height: 240px;
+            background: #4c1420; flex-shrink: 0; overflow: hidden;
+        }
+        .sd-hero img { width: 100%; height: 100%; object-fit: cover; }
+        .sd-close {
+            position: absolute; top: 14px; right: 14px;
+            width: 34px; height: 34px; border-radius: 50%;
+            border: none; background: rgba(0,0,0,0.55); color: #fff;
+            font-size: 16px; cursor: pointer;
+        }
+        .sd-body { padding: 18px 18px 28px 18px; display: flex; flex-direction: column; gap: 12px; }
+        .sd-date { font-size: 11px; font-weight: 700; color: #7c1d2e; text-transform: uppercase; letter-spacing: 0.6px; }
+        .sd-title { font-size: 20px; font-weight: 800; color: #1c1917; line-height: 1.25; }
+        .sd-ml-title { font-size: 15px; font-weight: 600; color: #44403c; margin-top: -6px; }
+        .sd-section {
+            background: #ffffff; border: 1px solid #ede9e0;
+            border-radius: 14px; padding: 13px 14px;
+            font-size: 13.5px; line-height: 1.6; color: #292524;
+        }
+        .sd-section h4 {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px;
+            color: #7c1d2e; margin-bottom: 6px;
+        }
+        .sd-wiki-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            width: 100%; padding: 12px; border-radius: 12px; border: none;
+            background: #4c1420; color: #fff; font-weight: 600; font-size: 14px;
+            text-decoration: none; cursor: pointer;
+        }
 
         /* Lock Screen */
         .lock-bg {
@@ -529,6 +577,30 @@
         <div class="dg-list" id="dgList"></div>
     </div>
 
+    <!-- Saint Detail Modal (Full Biography View) -->
+    <div id="saintDetailModal" class="hidden" onclick="if(event.target===this) closeSaintDetail()">
+        <div class="sd-sheet">
+            <div class="sd-hero">
+                <img id="sdImg" alt="Saint">
+                <button class="sd-close" onclick="closeSaintDetail()">✕</button>
+            </div>
+            <div class="sd-body">
+                <div class="sd-date" id="sdDate"></div>
+                <div class="sd-title" id="sdTitle"></div>
+                <div class="sd-ml-title" id="sdMlTitle"></div>
+                <div class="sd-section" id="sdMlSection">
+                    <h4>മലയാളത്തിൽ • In Malayalam</h4>
+                    <div id="sdMlText">Loading...</div>
+                </div>
+                <div class="sd-section">
+                    <h4>Biography • ജീവചരിത്രം</h4>
+                    <div id="sdEnText">Loading detailed biography...</div>
+                </div>
+                <a id="sdWikiLink" class="sd-wiki-btn" href="#" target="_blank" rel="noopener">Read Full Article on Wikipedia ↗</a>
+            </div>
+        </div>
+    </div>
+
     <div id="lockBg" class="lock-bg hidden"></div>
 
     <!-- Step 1 -->
@@ -889,7 +961,7 @@
         }
 
         // ==========================================
-        // DISGUISE: SAINTS & FEAST CALENDAR (CalAPI + Wikipedia Live)
+        // DISGUISE: SAINTS & FEAST CALENDAR (CalAPI + Wikipedia Live Photos & Full Bio)
         // ==========================================
         const saintsData = [
             {
@@ -897,60 +969,123 @@
                 en: "The Holy Innocents",
                 ml: "പരിശുദ്ധ നിഷ്കളങ്ക ശിശുക്കൾ",
                 desc: "ബെത്‌ലഹേമിലെ ശിശുക്കളുടെ ഓർമ്മദിനം. • Feast commemorating the infants of Bethlehem.",
-                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Giotto_-_Scrovegni_-_-23-_-_Massacre_of_the_Innocents.jpg/320px-Giotto_-_Scrovegni_-_-23-_-_Massacre_of_the_Innocents.jpg"
+                wiki: "Massacre of the Innocents"
             },
             {
                 date: "Dec 27 • ഡിസംബർ 27",
                 en: "St. John the Apostle",
                 ml: "വി. യോഹന്നാൻ അപ്പോസ്തലൻ",
                 desc: "സുവിശേഷകനും യേശുവിന്റെ പ്രിയ ശിഷ്യനും. • Evangelist and the beloved disciple.",
-                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/El_Greco_-_Saint_John_the_Evangelist_-_Prado.jpg/320px-El_Greco_-_Saint_John_the_Evangelist_-_Prado.jpg"
+                wiki: "John the Apostle"
             },
             {
                 date: "Dec 26 • ഡിസംബർ 26",
                 en: "St. Stephen (First Martyr)",
                 ml: "വി. സ്റ്റീഫൻ (പ്രഥമ രക്തസാക്ഷി)",
                 desc: "സഭയിലെ ആദ്യ രക്തസാക്ഷിയുടെ തിരുനാൾ. • Feast of the first Christian martyr.",
-                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Juan_de_Juanes_-_St._Stephen_-_Prado.jpg/320px-Juan_de_Juanes_-_St._Stephen_-_Prado.jpg"
+                wiki: "Saint Stephen"
             },
             {
                 date: "Jan 3 • ജനുവരി 3",
                 en: "St. Kuriakose Elias Chavara",
                 ml: "വി. കുര്യാക്കോസ് ഏലിയാസ് ചാവറ",
                 desc: "കേരളത്തിന്റെ പ്രഥമ വിശുദ്ധരിൽ ഒരാൾ. • Founder of CMI & CMC congregations.",
-                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/St._Kuriakose_Elias_Chavara.jpg/320px-St._Kuriakose_Elias_Chavara.jpg"
+                wiki: "Kuriakose Elias Chavara"
             },
             {
                 date: "Jul 28 • ജൂലൈ 28",
                 en: "St. Alphonsa",
                 ml: "വി. അൽഫോൻസാമ്മ",
                 desc: "ഭരണങ്ങാനം വിശുദ്ധയുടെ തിരുനാൾ. • First canonized woman saint from India.",
-                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/St._Alphonsa_of_the_Immaculate_Conception.jpg/320px-St._Alphonsa_of_the_Immaculate_Conception.jpg"
+                wiki: "Alphonsa of the Immaculate Conception"
             },
             {
                 date: "Sep 5 • സെപ്റ്റംബർ 5",
                 en: "St. Teresa of Kolkata",
                 ml: "വി. മദർ തെരേസ",
                 desc: "കരുണയുടെയും സ്നേഹത്തിന്റെയും പ്രതീകം. • Dedicated her life to the poorest of the poor.",
-                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Mother_Teresa_1.jpg/320px-Mother_Teresa_1.jpg"
+                wiki: "Mother Teresa"
             },
             {
                 date: "Mar 19 • മാർച്ച് 19",
                 en: "St. Joseph",
                 ml: "വി. യൗസേപ്പിതാവ്",
                 desc: "തിരുക്കുടുംബത്തിന്റെ സംരക്ഷകൻ. • Foster father of Jesus & patron of families.",
-                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Guido_Reni_-_Saint_Joseph_with_the_Infant_Jesus.jpg/320px-Guido_Reni_-_Saint_Joseph_with_the_Infant_Jesus.jpg"
+                wiki: "Saint Joseph"
             },
             {
                 date: "Aug 15 • ഓഗസ്റ്റ് 15",
                 en: "Feast of the Assumption",
                 ml: "മാതാവിന്റെ സ്വർഗ്ഗാരോപണ തിരുനാൾ",
                 desc: "പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ തിരുനാൾ. • Solemnity of the Blessed Virgin Mary.",
-                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Titian_Assunta.jpg/320px-Titian_Assunta.jpg"
+                wiki: "Assumption of Mary"
             }
         ];
 
         const FALLBACK_SAINT_IMG = "https://cdn-icons-png.flaticon.com/512/3652/3652191.png";
+
+        async function loadSaintPhotos() {
+            for (let i = 0; i < saintsData.length; i++) {
+                const s = saintsData[i];
+                const imgEl = document.getElementById(`saint-img-${i}`);
+                if (!imgEl || !s.wiki) continue;
+                try {
+                    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(s.wiki)}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.thumbnail && data.thumbnail.source) {
+                            imgEl.src = data.thumbnail.source;
+                            s.img = data.thumbnail.source;
+                        }
+                    }
+                } catch {}
+            }
+        }
+
+        async function openSaintDetail(title, mlTitle, dateLabel, wikiQuery, fallbackDesc, imgSrc) {
+            const modal = document.getElementById("saintDetailModal");
+            document.getElementById("sdDate").textContent = dateLabel || "Feast & Biography";
+            document.getElementById("sdTitle").textContent = title || "";
+            document.getElementById("sdMlTitle").textContent = mlTitle || "";
+            document.getElementById("sdImg").src = imgSrc || FALLBACK_SAINT_IMG;
+            document.getElementById("sdEnText").textContent = fallbackDesc || "Loading detailed biography...";
+            document.getElementById("sdMlText").textContent = "വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...";
+            document.getElementById("sdWikiLink").href = `https://en.wikipedia.org/wiki/${encodeURIComponent(wikiQuery || title)}`;
+            modal.classList.remove("hidden");
+
+            try {
+                const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiQuery || title)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.extract) document.getElementById("sdEnText").textContent = data.extract;
+                    if (data.originalimage && data.originalimage.source) {
+                        document.getElementById("sdImg").src = data.originalimage.source;
+                    } else if (data.thumbnail && data.thumbnail.source) {
+                        document.getElementById("sdImg").src = data.thumbnail.source;
+                    }
+                    if (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) {
+                        document.getElementById("sdWikiLink").href = data.content_urls.desktop.page;
+                    }
+                }
+            } catch {}
+
+            try {
+                const mlSearch = mlTitle || title;
+                const mlRes = await fetch(`https://ml.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(mlSearch)}`);
+                if (mlRes.ok) {
+                    const mlData = await mlRes.json();
+                    document.getElementById("sdMlText").textContent = mlData.extract || fallbackDesc || "മലയാളം വിവരണം ലഭ്യമല്ല.";
+                } else {
+                    document.getElementById("sdMlText").textContent = fallbackDesc || "വിശദമായ വിവരങ്ങൾ താഴെ ഇംഗ്ലീഷിൽ വായിക്കാം.";
+                }
+            } catch {
+                document.getElementById("sdMlText").textContent = fallbackDesc || "വിശദമായ വിവരങ്ങൾ താഴെ ഇംഗ്ലീഷിൽ വായിക്കാം.";
+            }
+        }
+
+        function closeSaintDetail() {
+            document.getElementById("saintDetailModal").classList.add("hidden");
+        }
 
         async function renderDisguiseApp() {
             const list = document.getElementById("dgList");
@@ -959,9 +1094,9 @@
             document.getElementById("dgTodayBadge").textContent = today.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 
             let html = `<div id="dgTodayBannerWrap"></div>`;
-            html += saintsData.map(s => `
-                <div class="dg-card">
-                    <img src="${s.img}" alt="${s.en}" onerror="this.src='${FALLBACK_SAINT_IMG}'">
+            html += saintsData.map((s, i) => `
+                <div class="dg-card" onclick="openSaintDetail('${s.en.replace(/'/g,"\\'")}', '${s.ml.replace(/'/g,"\\'")}', '${s.date.replace(/'/g,"\\'")}', '${(s.wiki || s.en).replace(/'/g,"\\'")}', '${s.desc.replace(/'/g,"\\'")}', document.getElementById('saint-img-${i}').src)">
+                    <img id="saint-img-${i}" src="${s.img || FALLBACK_SAINT_IMG}" alt="${s.en}" onerror="this.src='${FALLBACK_SAINT_IMG}'">
                     <div class="dg-card-info">
                         <div class="dg-card-date">${s.date}</div>
                         <div class="dg-card-title">${s.en}</div>
@@ -971,6 +1106,8 @@
                 </div>
             `).join("");
             list.innerHTML = html;
+
+            loadSaintPhotos();
 
             try {
                 const res = await fetch("https://calapi.inadiutorium.cz/api/v0/en/calendars/general-en/today");
@@ -1009,9 +1146,9 @@
 
                 let html = "";
                 if (localMatches.length) {
-                    html += localMatches.map(s => `
-                        <div class="dg-card">
-                            <img src="${s.img}" alt="${s.en}" onerror="this.src='${FALLBACK_SAINT_IMG}'">
+                    html += localMatches.map((s, i) => `
+                        <div class="dg-card" onclick="openSaintDetail('${s.en.replace(/'/g,"\\'")}', '${s.ml.replace(/'/g,"\\'")}', '${s.date.replace(/'/g,"\\'")}', '${(s.wiki || s.en).replace(/'/g,"\\'")}', '${s.desc.replace(/'/g,"\\'")}', document.getElementById('search-local-img-${i}').src)">
+                            <img id="search-local-img-${i}" src="${s.img || FALLBACK_SAINT_IMG}" alt="${s.en}" onerror="this.src='${FALLBACK_SAINT_IMG}'">
                             <div class="dg-card-info">
                                 <div class="dg-card-date">${s.date}</div>
                                 <div class="dg-card-title">${s.en}</div>
@@ -1023,8 +1160,10 @@
                 }
                 if (wikiData && wikiData.title && wikiData.extract) {
                     const img = (wikiData.thumbnail && wikiData.thumbnail.source) || FALLBACK_SAINT_IMG;
+                    const safeTitle = wikiData.title.replace(/'/g, "\\'");
+                    const safeDesc = wikiData.extract.replace(/'/g, "\\'").replace(/\n/g, " ");
                     html += `
-                        <div class="dg-card">
+                        <div class="dg-card" onclick="openSaintDetail('${safeTitle}', '', 'Feast / Biography', '${safeTitle}', '${safeDesc}', '${img}')">
                             <img src="${img}" alt="${wikiData.title}" onerror="this.src='${FALLBACK_SAINT_IMG}'">
                             <div class="dg-card-info">
                                 <div class="dg-card-date">Feast / Biography</div>
@@ -1155,6 +1294,7 @@
             }
         }
         window.addEventListener("popstate", () => {
+            if (!document.getElementById("saintDetailModal").classList.contains("hidden")) { closeSaintDetail(); return; }
             if (!document.getElementById("cropModal").classList.contains("hidden")) { closeCropModal(); return; }
             if (selectedIds.size > 0 || selectedMsg) { clearSelection(); return; }
             if (overlayStack.length) { closeTopOverlay(); return; }
